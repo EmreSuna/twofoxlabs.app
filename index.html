@@ -190,6 +190,7 @@
   .store .ic svg { width: 30px; height: 30px; fill: none; stroke: var(--fox-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .store h3 { font-size: 26px; margin: 0 0 6px; }
   .store p { margin: 0; font-size: 16px; max-width: 36em; }
+  .store .btns { display: flex; flex-direction: column; gap: 10px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--btn); color: var(--btn-text); text-decoration: none; font-weight: 600;
          font-size: 16px; padding: 14px 22px; border-radius: 999px; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease; }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -10px var(--btn); }
@@ -402,7 +403,7 @@
       </svg>
       <div>
         <h2>CoupleCup</h2>
-        <div class="status">iPhone’da yayında · Android yakında</div>
+        <div class="status">iPhone’da ve Android’de yayında</div>
       </div>
     </div>
 
@@ -490,10 +491,13 @@
     <aside class="store" aria-labelledby="store-title">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.8" width="12" height="18.4" rx="2.6"/><path d="M10.4 18h3.2"/></svg></span>
       <div>
-        <h3 id="store-title">CoupleCup artık iPhone’da</h3>
-        <p>App Store’dan indirip sevgilinizle eşleşebilirsiniz. Android sürümü de yakında Google Play’de.</p>
+        <h3 id="store-title">CoupleCup iPhone’da ve Android’de</h3>
+        <p>App Store’dan ya da Google Play’den indirip sevgilinizle eşleşebilirsiniz.</p>
       </div>
-      <a class="btn" href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan indir <span aria-hidden="true">→</span></a>
+      <div class="btns">
+        <a class="btn" href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan indir <span aria-hidden="true">→</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup">Google Play’den indir <span aria-hidden="true">→</span></a>
+      </div>
     </aside>
   </div>
 </section>
@@ -508,7 +512,7 @@
     <div>
       <details>
         <summary>iPhone’da ve Android’de var mı?</summary>
-        <p>iPhone’da var, <a href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan</a> indirebilirsiniz. Android sürümü yakında Google Play’de olacak, çıkınca buraya da ekleriz. Şimdilik yalnızca Türkiye’de yayındayız.</p>
+        <p>İkisinde de var: iPhone için <a href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan</a>, Android için <a href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup">Google Play’den</a> indirebilirsiniz. Şimdilik yalnızca Türkiye’de yayındayız.</p>
       </details>
       <details>
         <summary>Neden fotoğraf yok?</summary>
