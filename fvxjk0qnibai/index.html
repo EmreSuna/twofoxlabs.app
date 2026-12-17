@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0516">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Esma için bir çiçek</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;--ink:#f6efff;--soft:#cbb5ea;--word:#c79bff;--gold:#ffd58a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:#07030f;color:var(--ink);font:16px/1.4 "Instrument Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:fixed;inset:0;background:radial-gradient(80% 52% at 50% 36%,#2a1456 0,#150a30 45%,#07030f 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#count{position:absolute;left:calc(20px + env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));pointer-events:none;font-size:15px;color:#ddcdf5;text-shadow:0 0 12px #07030f,0 0 4px #07030f;transition:opacity .5s}
+#count b{display:block;font:500 34px/1.05 Fraunces,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#ui{position:absolute;inset:auto 0 0;padding:0 16px calc(14px + env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+#ui::before{content:"";position:absolute;z-index:-1;inset:-40px 0 0;background:linear-gradient(#07030f00,#07030fd9 110px,#07030f);transition:opacity .5s}
+.near #ui::before{opacity:0}
+#hint{height:30px;margin:0;font-size:17px;color:var(--gold);opacity:0;transition:opacity .6s}
+#hint.on{opacity:1;animation:p 1.8s ease-in-out infinite}
+@keyframes p{50%{opacity:.45}}
+h1{margin:0 auto;padding:4px 4px 14px;max-width:640px;text-wrap:balance;font:500 clamp(25px,6.6vw,38px)/1.14 Fraunces,Georgia,serif;text-shadow:0 0 18px #07030f;transition:opacity .5s}
+#code{width:min(100%,600px);height:174px;margin:0 auto;padding:10px 0;border-radius:14px;background:#140a2bd9;font:13px/22px ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-align:left;overflow:hidden;transition:height .9s ease,opacity .5s,padding .9s}
+#code div{display:flex;gap:12px;padding:0 14px;height:22px;white-space:pre;overflow:hidden}
+#code i{flex:none;width:26px;text-align:right;font-style:normal;color:#8571ab}
+#code .now{background:#2b1758}
+#code .now span::after{content:"";display:inline-block;width:2px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--ink)}
+#code em{font-style:normal;color:var(--word)}#code u{text-decoration:none;color:var(--gold)}
+#tools{display:none;justify-content:center;gap:10px;pointer-events:auto}
+button{min-height:46px;padding:0 20px;border:1px solid #5d3f96;border-radius:23px;background:#1a0d38e6;color:var(--ink);font:500 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+#heart{border-color:var(--gold);color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.free #code{height:0;padding:0;opacity:0}.free #tools{display:flex}
+.near #count,.near h1{opacity:0}
+#fail{position:absolute;inset:40% 24px auto;text-align:center;color:var(--soft)}
+@media(max-height:620px){#code{height:108px}h1{font-size:24px;padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){#hint.on{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" role="img" aria-label="Binlerce seni seviyorum yazısından yapılmış, kalbinde altın renkli Esma yazan üç boyutlu mor çiçek"></canvas>
+  <div id="count"><b id="n">0</b><span>kere “seni seviyorum”</span><br><span>120 dilde</span></div>
+  <div id="ui">
+    <p id="hint">Dokun, açsın</p>
+    <h1>Esma, sana 22.000 kere “seni seviyorum” yazdım</h1>
+    <div id="code" aria-hidden="true"></div>
+    <div id="tools"><button id="heart" type="button">Kalbine bak</button><button id="again" type="button">Baştan izle</button></div>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script>
+{
+const NAME = 'Esma', LAST = '// 120 dil, 1 çiçek, hepsi Esma için', N = 22000;
+const W = [
+['Türkçe','Seni seviyorum'],['İngilizce','I love you'],['İspanyolca','Te amo'],['Fransızca','Je t’aime'],['Almanca','Ich liebe dich'],
+['İtalyanca','Ti amo'],['Portekizce','Eu te amo'],['Katalanca','T’estimo'],['Galiçyaca','Quérote'],['Baskça','Maite zaitut'],
+['Oksitanca','T’aimi'],['Korsikaca','Ti tengu caru'],['Sicilyaca','T’amu'],['Napolice','Te voglio bene'],['Romanşça','Jau t’am'],
+['Rumence','Te iubesc'],['Latince','Te amo'],['Felemenkçe','Ik hou van jou'],['Afrikanca','Ek het jou lief'],['Frizce','Ik hâld fan dy'],
+['Aşağı Almanca','Ik heff di leev'],['Lüksemburgca','Ech hunn dech gär'],['Yidiş','איך האָב דיך ליב'],['İsveççe','Jag älskar dig'],['Norveççe','Jeg elsker deg'],
+['Danca','Jeg elsker dig'],['İzlandaca','Ég elska þig'],['Faroece','Eg elski teg'],['Fince','Minä rakastan sinua'],['Estonca','Ma armastan sind'],
+['Macarca','Szeretlek'],['Letonca','Es tevi mīlu'],['Litvanca','Aš tave myliu'],['Lehçe','Kocham cię'],['Çekçe','Miluji tě'],
+['Slovakça','Ľúbim ťa'],['Slovence','Ljubim te'],['Hırvatça','Volim te'],['Sırpça','Волим те'],['Makedonca','Те сакам'],
+['Bulgarca','Обичам те'],['Rusça','Я люблю тебя'],['Ukraynaca','Я тебе кохаю'],['Belarusça','Я цябе кахаю'],['Arnavutça','Të dua'],
+['Yunanca','Σ’ αγαπώ'],['Ermenice','Ես քեզ սիրում եմ'],['Gürcüce','მიყვარხარ'],['Azerbaycanca','Səni sevirəm'],['Türkmence','Men seni söýýärin'],
+['Özbekçe','Men seni sevaman'],['Kazakça','Мен сені жақсы көремін'],['Kırgızca','Мен сени сүйөм'],['Tatarca','Мин сине яратам'],['Başkurtça','Мин һине яратам'],
+['Uygurca','مەن سېنى سۆيىمەن'],['Çuvaşça','Эпĕ сана юрататăп'],['Kırım Tatarcası','Men seni sevem'],['Moğolca','Би чамд хайртай'],['Kürtçe','Ez ji te hez dikim'],
+['Farsça','دوستت دارم'],['Tacikçe','Туро дӯст медорам'],['Peştuca','زه تا سره مینه لرم'],['Arapça','أحبك'],['Maltaca','Inħobbok'],
+['Hintçe','मुझे तुमसे प्यार है'],['Urduca','مجھے تم سے پیار ہے'],['Bengalce','আমি তোমাকে ভালোবাসি'],['Pencapça','ਮੈਨੂੰ ਤੇਰੇ ਨਾਲ ਪਿਆਰ ਹੈ'],['Guceratça','હું તને પ્રેમ કરું છું'],
+['Marathi','माझं तुझ्यावर प्रेम आहे'],['Nepalce','म तिमीलाई माया गर्छु'],['Assamca','মই তোমাক ভাল পাওঁ'],['Oriya','ମୁଁ ତୁମକୁ ଭଲ ପାଏ'],['Tamilce','நான் உன்னை காதலிக்கிறேன்'],
+['Telugu','నేను నిన్ను ప్రేమిస్తున్నాను'],['Kannada','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ'],['Malayalam','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],['Seylanca','මම ඔයාට ආදරෙයි'],['Çince','我爱你'],
+['Geleneksel Çince','我愛你'],['Kantonca','我好愛你'],['Japonca','愛してる'],['Korece','사랑해'],['Vietnamca','Tớ yêu cậu'],
+['Tayca','ฉันรักเธอ'],['Laoca','ຂ້ອຍຮັກເຈົ້າ'],['Kmerce','ខ្ញុំស្រលាញ់អ្នក'],['Birmanca','ချစ်တယ်'],['Endonezce','Aku cinta kamu'],
+['Malayca','Saya cintakan awak'],['Cavaca','Aku tresna kowe'],['Sundaca','Abdi bogoh ka anjeun'],['Filipince','Mahal kita'],['Sebuanca','Gihigugma ko ikaw'],
+['İlokanca','Ay-ayatenka'],['Hiligaynon','Palangga ta ka'],['Malgaşça','Tiako ianao'],['Hawaiice','Aloha au iā ʻoe'],['Maorice','Aroha ana au ki a koe'],
+['Samoaca','Ou te alofa ia te oe'],['Svahili','Nakupenda'],['Zuluca','Ngiyakuthanda'],['Xhosa','Ndiyakuthanda'],['Güney Sothoca','Kea u rata'],
+['Şona','Ndinokuda'],['Ruandaca','Ndagukunda'],['Lingala','Nalingi yo'],['Yorubaca','Mo nífẹ̀ẹ́ rẹ'],['İgboca','A hụrụ m gị n’anya'],
+['Somalice','Waan ku jeclahay'],['Volofça','Dama la bëgg'],['İrlandaca','Tá grá agam duit'],['İskoç Galcesi','Tha gaol agam ort'],['Galce','Rwy’n dy garu di'],
+['Bretonca','Da garout a ran'],['Esperanto','Mi amas vin'],['Haiti Kreyolu','Mwen renmen ou'],['Guaranice','Rohayhu'],['Keçuva','Munakuyki']
+];
+const $ = id => document.getElementById(id), fmt = n => n.toLocaleString('tr-TR');
+function fail(e) { console.error(e); const p = document.createElement('p'); p.id = 'fail'; p.textContent = 'Çiçek açılamadı. Sayfayı yenile ya da Chrome veya Safari’de aç.'; $('stage').append(p); }
+if (!window.THREE) { fail('three.min.js yok'); throw Error('three.min.js yüklenemedi'); }
+const V3 = THREE.Vector3;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
+const sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+
+/* ---- Dil listesi ---- */
+const TYPE_END = 17, rows = W.map(([a, b]) => ({a, b, len: a.length + b.length + 3}));
+rows.push({c: LAST, len: LAST.length});
+let sum = 0; for (const r of rows) { r.at = sum; sum += r.len; }
+let lastPos = -1;
+function drawCode(T) {
+  const pos = Math.floor(clamp((T - .4) / (TYPE_END - .4), 0, 1) * sum); if (pos === lastPos) return; lastPos = pos;
+  let i = rows.findIndex(r => pos < r.at + r.len); if (i < 0) i = rows.length - 1;
+  const out = [];
+  for (let j = Math.max(0, i - (innerHeight <= 620 ? 3 : 6)); j <= i; j++) {
+    const r = rows[j], cut = j < i ? 1e9 : pos - r.at, d = document.createElement('div'), no = document.createElement('i'), s = document.createElement('span');
+    no.textContent = j + 1;
+    if (r.c) { const u = document.createElement('u'); u.textContent = r.c.slice(0, cut); s.append(u); }
+    else {
+      s.append(r.a.slice(0, cut));
+      if (cut > r.a.length + 2) { const e = document.createElement('em'), b = document.createElement('bdi'); b.textContent = [...r.b].slice(0, cut - r.a.length - 2).join(''); e.append('  ', b); s.append(e); }
+    }
+    if (j === i) d.className = 'now';
+    d.append(no, s); out.push(d);
+  }
+  $('code').replaceChildren(...out);
+}
+
+/* ---- Yazı atlası ---- */
+function atlas() {
+  const X = Math.min(4096, ren.capabilities.maxTextureSize), Y = 2048, words = [...W.map(w => w[1]), 'Seni seviyorum ' + NAME, NAME];
+  const c = document.createElement('canvas'); c.width = X; c.height = Y; const g = c.getContext('2d');
+  const font = px => `600 ${px}px Fraunces,"Noto Serif",Georgia,serif`;
+  const pack = fs => {
+    const H = Math.ceil(fs * 1.44), at = []; let x = 0, y = 0; g.font = font(fs); const wide = words.map(t => g.measureText(t).width / fs);
+    for (const u of wide) { const k = Math.min(1, 12.2 / u), w = Math.ceil((u * k + .44) * fs); if (x + w > X) { x = 0; y += H; } at.push({x, y, w, px: fs * k}); x += w; }
+    return {fs, H, at, ok: y + H <= Y};
+  };
+  let p, fs = 94; do p = pack(fs -= 2); while (!p.ok && fs > 30);
+  g.fillStyle = '#fff';
+  const {H} = p, cells = p.at.map((q, i) => {
+    g.font = font(q.px); g.fillText(words[i], q.x + p.fs * .22, q.y + p.fs);
+    return {u0: (q.x + 5) / X, u1: (q.x + q.w - 5) / X, v0: 1 - (q.y + H - 5) / Y, v1: 1 - (q.y + 5) / Y, asp: (q.w - 10) / (H - 10)};
+  });
+  const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = Math.min(8, ren.capabilities.getMaxAnisotropy());
+  tex.onUpdate = () => { c.width = c.height = 1; tex.onUpdate = null; };
+  return {tex, cells};
+}
+
+/* ---- Yüzey ----
+   A: açı, boy, yarı en, halka   B: kapalı a,b · açık a,b   D: taban y, taban r, kavis, tür (0 taç yaprağı, 1 yeşil yaprak, 2 sap, 3 altın tel) */
+const SURF = `
+uniform float uBloom;
+float prof(float t,float k){
+  if(k<.5) return (.12+.88*smoothstep(0.,.7,t))*sqrt(max(0.,1.-pow(t,5.5)));
+  if(k<1.5) return pow(max(0.,sin(3.14159*pow(t,.75))),.85);
+  return 1.;
+}
+float opened(vec4 A,vec4 D){ return smoothstep(0.,1.,clamp(D.w<.5 ? uBloom*1.55-(1.-A.w)*.55 : uBloom,0.,1.)); }
+void surf(vec4 A,vec4 B,vec4 D,float s,float t,out vec3 p,out vec3 n,out vec3 tg){
+  float o=opened(A,D), a=mix(B.x,B.z,o), b=mix(B.y,B.w,o);
+  if(abs(b)<.01) b=.01;
+  float th=a+b*t;
+  float rho=D.y+A.y*(cos(a)-cos(th))/b, y=D.x+A.y*(sin(th)-sin(a))/b;
+  float R=D.w<.5 ? mix(max(rho,.1),D.z,o) : D.z;
+  float psi=clamp(s/R,-3.1416,3.1416), lat=R*sin(psi), inn=R*(1.-cos(psi)), tl=0., tt=0.;
+  if(D.w<.5){
+    float f=s*7.+A.x*7., g=s*19.+A.x*23.+t*3., e=abs(s)/A.z, q=t*t;
+    inn+=s*.07+o*(.05*q*sin(f)+.016*q*t*sin(g))-o*.10*q*e*e;
+    tl=.07+o*(.35*q*cos(f)+.30*q*t*cos(g))-o*.20*q*s/(A.z*A.z);
+    tt=o*.10*t*sin(f);
+  }
+  vec2 nn=vec2(-cos(th),sin(th)), q2=vec2(rho,y)+nn*inn;
+  vec3 er=vec3(cos(A.x),0.,sin(A.x)), el=vec3(-sin(A.x),0.,cos(A.x));
+  p=er*q2.x+el*lat+vec3(0.,q2.y,0.);
+  tg=er*sin(th)+vec3(0.,cos(th),0.);
+  n=normalize((er*nn.x+vec3(0.,nn.y,0.))*cos(psi)-el*(sin(psi)+tl)-tg*tt);
+  float d=min(p.y,0.); p.x+=.05*d*d; p.z-=.03*d*d;
+}`;
+/* x: ışık, y: kadife kenar, z: ipek parlaklık, w: yapraktan geçen ışık · q: t, halka, tür, açıklık */
+const LIT = `
+uniform vec3 uCam;
+vec4 lit(vec3 p,vec3 n,vec4 q){
+  vec3 v=normalize(uCam-p); if(dot(n,v)<0.) n=-n;
+  vec3 sd=normalize(cross(vec3(0.,1.,0.),v)+vec3(1e-4,0.,0.)), l=normalize(v*.38+vec3(0.,.80,0.)-sd*.50+vec3(.22,.18,.28));
+  float nl=dot(n,l), d=max((nl+.22)/1.22,0.), ao=1.;
+  if(q.z<.5) ao=mix(1.,mix(.48,1.,smoothstep(0.,.62,q.x))*mix(.80,1.,smoothstep(0.,.5,q.y)),.4+.6*q.w);
+  float nv=max(dot(n,v),0.);
+  return vec4((.10+1.0*d)*ao, pow(1.-nv,3.)*ao*(.3+.7*d), pow(max(dot(n,normalize(l+v)),0.),20.)*ao, max(-nl,0.)*ao);
+}
+vec3 heart(vec3 p,float o){ vec3 d=p-vec3(0.,.30,0.); return vec3(1.,.58,.28)*exp(-dot(d,d)*6.5)*(.10+.90*o); }
+vec3 tone(vec3 x){ x*=1.06; return x*(1.+x*.12)/(1.+x*.30); }`;
+
+const textMat = {
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: `
+attribute vec4 iA,iB,iC,iD,iU,iR;
+uniform float uAsm,uDur,uWave,uFocus; uniform vec3 uRight,uUp;
+varying vec2 vUv,vFlip; varying vec3 vCol; varying vec2 vA;
+${SURF}${LIT}
+void main(){
+  float hi=step(iC.w,0.), h=abs(iC.w), k3=step(2.5,iD.w);
+  float t=clamp(iC.y+position.x*iC.z/iA.y,0.,1.), s=iC.x+position.y*h*(1.-k3), o=opened(iA,iD);
+  vec3 p,n,tg; surf(iA,iB,iD,s,t,p,n,tg);
+  vec3 c=uCam-p; float cd=length(c), cl=smoothstep(2.8,.9,cd);
+  if(k3>.5){ vec3 cv=c/cd; p+=normalize(cross(cv,tg)+vec3(1e-4))*position.y*h; n=cv; }
+  else p+=n*sign(dot(n,c))*clamp(cd*.0010,.0010,.004);
+  float e=clamp((uAsm-iR.w)/uDur,0.,1.), k=e*e*(3.-2.*e);
+  vec4 L=lit(p,n,vec4(t,iA.w,iD.w,o));
+  vec3 col;
+  if(iD.w<.5){
+    vec3 a=mix(vec3(.46,.17,.88),vec3(.60,.32,1.),iR.y), b=mix(vec3(.71,.44,1.),vec3(.79,.54,1.),iR.y), d=mix(vec3(.93,.79,1.),vec3(1.,.87,.98),iR.y);
+    vec3 m=mix(mix(a,b,smoothstep(.05,.6,t)),d,smoothstep(.6,1.,t)*.85);
+    m=mix(m,vec3(.95,.88,1.),cl*.45);
+    col=m*(.12+L.x*1.10)+vec3(.72,.22,1.)*L.w*.40+vec3(.84,.70,1.)*(L.y*.40+L.z*.40)+heart(p,o)*.75;
+    col*=1.-.50*uFocus;
+  } else if(iD.w<2.5){
+    col=mix(vec3(.32,.70,.58),vec3(.56,.92,.78),iR.y)*(.12+L.x*.95)+vec3(.7,.9,1.)*L.z*.25;
+    col*=1.-.5*uFocus;
+    if(iD.w>1.5) col*=smoothstep(-2.5,-1.7,p.y);
+  } else col=mix(vec3(1.,.62,.24),vec3(1.,.90,.62),smoothstep(.1,1.,t))*mix(.50,1.12,smoothstep(0.,.7,t));
+  if(iD.w<2.5) col+=hi*mix(.10,.30,cl)*vec3(1.,.92,.80)*clamp(L.x,0.,1.)*(1.-uFocus);
+  col+=col*.50*exp(-pow((p.y-uWave)*3.2,2.));
+  col=tone(col);
+  if(k<1.){
+    float sd=iR.x<.5?-1.:1.;
+    vec3 S=uRight*sd*(1.5+fract(iR.x*2.)*4.4)+vec3(0.,(iD.w<.5||iD.w>2.5?.5:-.9)+(iR.y-.5)*2.1,0.)+normalize(uCam)*(iR.z-.5)*2.;
+    S.y+=sin(S.x*1.3+uAsm*1.6)*.16*(1.-k);
+    S+=uRight*(position.x-.5)*iC.z*3.4+uUp*position.y*h*3.4;
+    p=mix(S,p,k);
+    vec3 fly=iD.w<.5?mix(vec3(.60,.36,1.),vec3(.93,.80,1.),iR.z):iD.w<2.5?vec3(.45,.80,.70):vec3(1.,.82,.48);
+    col=mix(fly,col,k*k);
+  }
+  vCol=col; vA=vec2(smoothstep(0.,.12,e),mix(1.55,1.3,cl));
+  vUv=vec2(mix(iU.x,iU.z,position.x),mix(iU.y,iU.w,position.y+.5)); vFlip=vec2(mix(iU.z,iU.x,position.x),k3>.5?0.:k);
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`,
+  fragmentShader: `
+uniform sampler2D uTex; varying vec2 vUv,vFlip; varying vec3 vCol; varying vec2 vA;
+void main(){
+  vec2 uv=vUv; if(vFlip.y>.98 && !gl_FrontFacing) uv.x=vFlip.x;
+  float a=clamp(texture2D(uTex,uv).a*vA.y,0.,1.)*vA.x; if(a<.02) discard;
+  gl_FragColor=vec4(vCol,a);
+}`};
+
+const backVert = `
+attribute vec4 iA,iB,iD; varying vec3 vP,vN,vT; varying vec4 vQ; varying vec2 vE;
+${SURF}
+void main(){
+  float t=1.-pow(max(0.,1.-position.y),1.8), s=position.x*iA.z*prof(t,iD.w);
+  vec3 p,n,tg; surf(iA,iB,iD,s,t,p,n,tg);
+  vP=p; vN=n; vT=cross(tg,n); vQ=vec4(t,iA.w,iD.w,opened(iA,iD)); vE=vec2(iD.w>1.5?0.:position.x,s/iA.z);
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+const backMat = {
+  side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 3, extensions: {derivatives: true}, vertexShader: backVert,
+  fragmentShader: `
+uniform float uFill,uFocus; varying vec3 vP,vN,vT; varying vec4 vQ; varying vec2 vE;
+${LIT}
+float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+void main(){
+  float t=vQ.x;
+  if(uFill<1. && h(floor(vec2(vE.x*26.,t*44.)))>uFill) discard;
+  vec3 n=normalize(vN);
+  if(vQ.z<1.5) n=normalize(n+vT*sin(vE.y*46./(.35+.65*t)+sin(t*9.)*1.2)*smoothstep(.03,.35,t)*.11);   // ince damarlar
+  vec4 L=lit(vP,n,vQ); float e=abs(vE.x), w=min(fwidth(e)*1.2+.002,.15), ed=smoothstep(1.-w*1.8,1.-w*.4,e);
+  vec3 c;
+  if(vQ.z<.5){
+    c=mix(mix(vec3(.10,.03,.26),vec3(.21,.065,.42),smoothstep(.05,.55,t)),vec3(.33,.13,.58),smoothstep(.55,1.,t))*(.20+1.0*L.x);
+    c+=vec3(.42,.08,.70)*L.w*.40+vec3(.62,.44,.95)*(L.y*.34+L.z*.22)+heart(vP,vQ.w)*.34;
+    c=mix(c,vec3(.80,.62,1.)*(.08+.80*L.x)+heart(vP,vQ.w)*.4,ed*.45);
+  } else { c=vec3(.04,.14,.13)*(.3+.9*L.x)+vec3(.3,.5,.5)*L.z*.12; c=mix(c,vec3(.36,.62,.56)*L.x,ed*.4); if(vQ.z>1.5) c*=smoothstep(-2.5,-1.7,vP.y); }
+  gl_FragColor=vec4(tone(c)*(1.-.45*uFocus),vQ.z>1.5?smoothstep(-2.5,-2.1,vP.y):1.);
+}`, transparent: true, depthWrite: true};
+const pickMat = {side: THREE.DoubleSide, blending: THREE.NoBlending, vertexShader: backVert, fragmentShader: `
+void main(){ vec4 q=fract(gl_FragCoord.z*vec4(1.,255.,65025.,16581375.)); q-=q.yzww*vec4(1./255.,1./255.,1./255.,0.); gl_FragColor=q; }`};
+const glowMat = {                                                   // tel uçları ve havada gezen altın tozlar
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+attribute vec4 iA,iB,iD,iR; uniform float uTime,uAsm; uniform vec3 uRight,uUp,uCam; varying vec2 vP; varying float vA;
+${SURF}
+void main(){
+  vec3 p,n,tg; float sz;
+  if(iD.w>2.5){ surf(iA,iB,iD,0.,1.,p,n,tg); sz=(.026+.010*iR.x)*mix(.42,1.,smoothstep(.5,3.2,distance(p,uCam))); vA=smoothstep(3.4,4.6,uAsm)*(.35+.65*uBloom)*(.8+.2*sin(uTime*2.+iR.y*40.)); }
+  else {
+    float f=fract(iR.x+uTime*(.012+.016*iR.y)), an=iR.z*6.2832+uTime*.12*(iR.w-.5);
+    p=vec3(cos(an)*(.5+iR.w*2.),mix(-1.9,2.3,f)+sin(uTime*.7+iR.y*20.)*.07,sin(an)*(.5+iR.w*2.));
+    sz=.012+.022*iR.y*iR.y; vA=sin(f*3.1416)*(.25+.6*pow(.5+.5*sin(uTime*1.3+iR.x*60.),3.))*smoothstep(1.,4.,uAsm);
+    vA*=smoothstep(.35,1.1,distance(p,uCam));
+  }
+  p+=(uRight*position.x+uUp*position.y)*sz*2.; vP=position.xy*2.;
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`,
+  fragmentShader: `varying vec2 vP; varying float vA;
+void main(){ float r=length(vP), a=max(0.,1.-r); gl_FragColor=vec4(mix(vec3(1.,.62,.28),vec3(1.,.95,.80),smoothstep(.45,.9,a)),(a*a*.45+smoothstep(.62,.80,a))*vA); }`};
+
+/* ---- Çiçeğin parçaları ---- */
+const prof = (t, k) => k < .5 ? (.12 + .88 * sm(0, .7, t)) * Math.sqrt(Math.max(0, 1 - t ** 5.5)) : k < 1.5 ? Math.max(0, Math.sin(Math.PI * t ** .75)) ** .85 : 1;
+let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const parts = [], threads = [];
+[ // adet, boy, yarı en, açık a, açık b, kavis
+  [4, .72, .35, .98, -.55, .46], [5, .94, .44, 1.06, -.5, .62], [6, 1.14, .51, 1.15, -.32, .85],
+  [7, 1.33, .57, 1.27, -.02, 1.2], [8, 1.49, .61, 1.40, .30, 1.8], [8, 1.58, .63, 1.56, .78, 2.6]
+].forEach(([n, L, w, a, b, cup], r) => {
+  for (let i = 0; i < n; i++) {
+    const j = rnd() - .5, phi = (i + r * .47) / n * Math.PI * 2 + j * .2;
+    parts.push({A: [phi, L * (1 + j * .09), w, r / 5], B: [1.25, -1.6, a + (rnd() - .5) * .16, b + (rnd() - .5) * .22], D: [0, .015 * r + .012 * (i % 2), cup, 0]});
+  }
+});
+for (let i = 0; i < 5; i++) parts.push({A: [i * 1.2566 + .3, .5, .13, 1], B: [1.3, -1.1, 1.7, .8], D: [-.02, .02, .25, 1]});
+const STEM = 2.5;
+parts.push({A: [0, STEM, .052 * Math.PI, 1], B: [0, .01, 0, .01], D: [-STEM, .052, .052, 2]});
+[[.5, 1.25, .2, -2.0, .5, .45], [3.5, 1.1, .19, -1.75, .55, .6], [2.0, .8, .2, -1.15, .8, .75]]
+  .forEach(([phi, L, w, y, a, b]) => parts.push({A: [phi, L, w, 1], B: [a, b, a + .25, b + .25], D: [y, .05, .3, 1]}));
+for (let i = 0; i < 56; i++) {
+  const q = Math.sqrt((i + .5) / 56);
+  threads.push({A: [i * 2.39996, mix(.50, .40, q) * (1 + (rnd() - .5) * .22), .01, 0], B: [.12 * q, .12, q * .62 + (rnd() - .5) * .12, .1 + q * .35], D: [.02, .015 + .05 * q, 5, 3]});
+}
+
+function layout(h, cells) {
+  const out = [];
+  for (const p of parts) {
+    const [, L, w] = p.A, k = p.D[3], lh = h * 1.04, m = Math.floor(w / lh);
+    for (let i = -m; i <= m; i++) {
+      const s = i * lh, need = (Math.abs(s) + h * .5) / w; let t0 = -1, t1 = -1;
+      for (let q = 0; q <= 160; q++) if (prof(q / 160, k) >= need) { if (t0 < 0) t0 = q / 160; t1 = q / 160; }
+      if (k > 1.5) { t0 = 0; t1 = 1; }
+      if (t0 < 0) continue;
+      let t = t0 + rnd() * .02;
+      for (;;) {
+        const x = rnd(), f = x < .035 ? W.length : x < .06 ? 0 : Math.floor(rnd() * W.length), len = cells[f].asp * h;
+        if (t + len / L > t1 - .005) break;
+        out.push({p, s, t, len, f}); t += (len + h * .12) / L;
+      }
+    }
+  }
+  return out;
+}
+
+/* ---- Kurulum ---- */
+const ASM = 4.7, DUR = 1.7;
+let ren, scene, cam, U, lands, pickScene, pickRT;
+function build() {
+  ren = new THREE.WebGLRenderer({canvas: $('c'), antialias: true, alpha: true, powerPreference: 'high-performance'});
+  ren.setClearColor(0, 0);
+  scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(32, 1, .03, 40);
+  const {tex, cells} = atlas();
+  let h = .017, list = [];
+  for (let i = 0; i < 6; i++) { seed = 99; list = layout(h, cells); h *= Math.sqrt(list.length / (N * 1.02)); }
+  do { seed = 99; list = layout(h, cells); h *= .985; } while (list.length < N); h /= .985;
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  list.length = N;
+  const gold = cells[W.length + 1], gh = h * 1.35;                    // altın teller: yalnız adı
+  for (const p of threads) { const st = gold.asp * gh * 1.1 / p.A[1]; for (let t = .06; t + st <= 1.02; t += st) list.push({p, s: 0, t, len: gold.asp * gh, f: W.length + 1, g: 1}); }
+
+  const F = {iA: [], iB: [], iC: [], iD: [], iU: [], iR: []}; lands = new Float32Array(N);
+  list.forEach((q, i) => {
+    const c = cells[q.f], d = q.g ? 1.4 + rnd() * 1.4 : q.p.D[3] > .5 ? rnd() * 1.3 : .5 + q.t * .7 + rnd() * 1.7;
+    F.iA.push(...q.p.A); F.iB.push(...q.p.B); F.iD.push(...q.p.D);
+    F.iC.push(q.s, q.t, q.len, q.g ? gh : q.f === 0 || q.f === W.length ? -h : h); F.iU.push(c.u0, c.v0, c.u1, c.v1); F.iR.push(rnd(), rnd(), rnd(), d);
+    if (i < N) lands[i] = d + DUR * .8;
+  });
+  lands.sort();
+  const v = () => ({value: new V3()}), f = x => ({value: x});
+  U = {uBloom: f(0), uCam: v(), uRight: v(), uUp: v(), uAsm: f(0), uDur: f(DUR), uWave: f(9), uTex: f(tex), uFill: f(0), uTime: f(0), uFocus: f(0)};
+  const inst = (base, attrs, count) => {
+    const g = new THREE.InstancedBufferGeometry(); g.index = base.index; g.setAttribute('position', base.attributes.position);
+    for (const k in attrs) g.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(attrs[k]), 4));
+    g.instanceCount = count; return g;
+  };
+  const mesh = (g, m, o) => { const x = new THREE.Mesh(g, new THREE.ShaderMaterial({...m, uniforms: U})); x.frustumCulled = false; x.renderOrder = o; return x; };
+  const quad = new THREE.PlaneGeometry(1, 1, 3, 1); quad.translate(.5, 0, 0);
+  const grid = new THREE.PlaneGeometry(2, 1, 22, 36); grid.translate(0, .5, 0);
+  const B = {iA: [], iB: [], iD: []}; for (const p of parts) { B.iA.push(...p.A); B.iB.push(...p.B); B.iD.push(...p.D); }
+  const G = {iA: [], iB: [], iD: [], iR: []}, DUST = 170;
+  for (let i = 0; i < threads.length + DUST; i++) { const p = threads[i] || {A: [0, 1, 1, 0], B: [0, 0, 0, 0], D: [0, 0, 1, 0]}; G.iA.push(...p.A); G.iB.push(...p.B); G.iD.push(...p.D); G.iR.push(rnd(), rnd(), rnd(), rnd()); }
+  const gb = inst(grid, B, parts.length);
+  scene.add(mesh(gb, backMat, 0), mesh(inst(quad, F, list.length), textMat, 1), mesh(inst(new THREE.PlaneGeometry(1, 1), G, threads.length + DUST), glowMat, 2));
+  pickScene = new THREE.Scene(); pickScene.add(mesh(gb, pickMat, 0));
+  pickRT = new THREE.WebGLRenderTarget(1, 1, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter});
+}
+
+/* ---- Kamera ----
+   film: zaman, yatay açı, yükseklik açısı, uzaklık, hedef y, hedefin kameraya kayması */
+const K = [
+  [0, -.6, .08, 6.6, .05, 0], [3.2, -.15, .10, 6.1, .30, 0], [4.7, .1, .14, 5.9, .42, 0], [8.2, 1.15, .80, 6.7, .24, 0],
+  [10.1, 1.75, 1.0, 3.0, .28, 0], [12.2, 2.1, .95, 1.15, .42, 0], [14.6, 2.55, .74, 1.3, .36, .85], [17.8, 4.1, .54, 7.2, -.72, 0]
+], END = 17.8, HOME = K[K.length - 1], TAN = Math.tan(16 * Math.PI / 180), MIN = .2, CORE = new V3(0, .40, 0);
+function film(T) {
+  let i = 0; while (i < K.length - 2 && T >= K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1], p = K[i - 1] || a, n = K[i + 2] || b, d = b[0] - a[0], u = clamp((T - a[0]) / d, 0, 1), u2 = u * u, u3 = u2 * u;
+  return a.slice(1).map((_, j) => {
+    j++; const mid = (x, y, z) => (y[j] - x[j]) * (z[j] - y[j]) <= 0 ? 0 : (z[j] - x[j]) / (z[0] - x[0]);
+    const m0 = (i === 0 ? 0 : mid(p, a, b)) * d, m1 = (i === K.length - 2 ? (j === 1 ? .13 : 0) : mid(a, b, n)) * d;
+    return (2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * b[j] + (u3 - u2) * m1;
+  });
+}
+let w = 1, hgt = 1, dpr = 1, uiH = 0, far = 1;
+const S = {az: 0, el: 0, dist: 7, tgt: new V3()}, G = {az: 0, el: 0, dist: 7, tgt: new V3()}, off = {az: 0, el: 0}, homeT = new V3(0, HOME[4], 0);
+let atHome = false, free = false, clock = 0, opened = false, waited = 0, idle = 0, tau = .09, time = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const homeD = () => HOME[3] * far, near = () => 1 - sm(.42, .72, S.dist / homeD());
+function size(force) {
+  const st = $('stage'), a = st.clientWidth, b = st.clientHeight; if (!a || !b) return;
+  if (force || a !== w || b !== hgt) { HOME[4] = mix(.25, -.55, sm(.55, 1.2, a / b)); w = a; hgt = b; ren.setPixelRatio(dpr); ren.setSize(w, hgt, false); cam.aspect = w / hgt; }
+}
+function place() {
+  const c = Math.cos(S.az), s = Math.sin(S.az), e = Math.cos(S.el);
+  cam.position.set(S.tgt.x + c * e * S.dist, S.tgt.y + Math.sin(S.el) * S.dist, S.tgt.z + s * e * S.dist); cam.lookAt(S.tgt);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+}
+// alttaki yazının yerine göre çiçeği yukarı alır (hedefi ekranın dikeyinde kaydırır)
+function lift(t, az, el, dist) {
+  const k = uiH / hgt * TAN * dist, s = Math.sin(el); t.x += Math.cos(az) * s * k; t.y -= Math.cos(el) * k; t.z += Math.sin(az) * s * k; return t;
+}
+const home = () => lift(homeT.set(0, HOME[4], 0), G.az, G.el, homeD());
+function frame(dt) {
+  size(); if (w < 2 || hgt < 2) return;
+  const want = $('ui').offsetHeight; uiH += (want - uiH) * (uiH ? Math.min(1, dt * 5) : 1);
+  far = Math.max(1, 3.6 / (2 * TAN * cam.aspect) / HOME[3], 3.7 / (2 * TAN * Math.max(.3, 1 - uiH / hgt)) / HOME[3]);
+  if (!free) {
+    const [az, el, d, ty, fw] = film(clock);
+    S.az = az + off.az; S.el = clamp(el + off.el, -.4, 1.45); S.dist = d * mix(1, far, sm(1.5, 5.4, d));
+    lift(S.tgt.set(Math.cos(S.az) * fw, ty, Math.sin(S.az) * fw), S.az, S.el, S.dist);
+    if (clock > 7) { off.az *= Math.exp(-dt); off.el *= Math.exp(-dt); }
+    if (clock >= END) release();
+  } else {
+    idle += dt; if (idle > 2.2 && !calm && S.dist > homeD() * .75) G.az += .13 * dt;
+    if (atHome) { G.dist = homeD(); G.tgt.copy(home()); }
+    const k = 1 - Math.exp(-dt / tau); S.az += (G.az - S.az) * k; S.el += (G.el - S.el) * k; S.dist *= (G.dist / S.dist) ** k; S.tgt.lerp(G.tgt, k);
+  }
+  place();
+  const b = clamp((clock - 4.75) / 4, 0, 1), m = cam.matrixWorld;
+  U.uCam.value.copy(cam.position); U.uRight.value.setFromMatrixColumn(m, 0); U.uUp.value.setFromMatrixColumn(m, 1);
+  U.uTime.value = time; U.uAsm.value = clock >= ASM ? 99 : clock; U.uFill.value = sm(2.2, 4.4, clock);
+  U.uBloom.value = b * b * (3 - 2 * b) * (free ? .985 + .015 * Math.cos(time * .9) : 1) + (clock < 4.76 ? (.02 + .02 * Math.sin(time * 2.2)) * sm(3.8, 4.7, clock) : 0);
+  U.uWave.value = free && !calm ? -3 + time * .9 % 7 : 9;
+  U.uFocus.value = sm(1.7, 1.0, S.dist) * sm(.45, .12, S.tgt.distanceTo(CORE));
+  ren.render(scene, cam);
+  let lo = 0, hi = N; while (lo < hi) { const q = (lo + hi) >> 1; lands[q] <= clock ? lo = q + 1 : hi = q; }
+  const s = fmt(clock >= ASM ? N : lo); if ($('n').textContent !== s) $('n').textContent = s;
+  const cl = $('stage').classList; cl.toggle('free', free); cl.toggle('near', free ? near() > .3 : clock > 9 && S.dist < 3.4);
+  const hb = near() > .5 ? 'Uzaklaş' : 'Kalbine bak'; if ($('heart').textContent !== hb) $('heart').textContent = hb;
+  $('hint').classList.toggle('on', !opened && clock >= 4.2 && clock < 5);
+  if (!free) drawCode(clock);
+}
+function release() {                                                // film biter, çiçek ele geçer
+  const clock0 = clock; clock = END; opened = free = true; idle = 0; off.az = off.el = 0;
+  G.az = S.az; G.el = S.el; G.dist = S.dist; G.tgt.copy(S.tgt); tau = .09; atHome = clock0 >= END - .1;
+}
+
+/* ---- Yakınlaştırma: parmağın altındaki yaprağı bul, ona doğru ölçekle ---- */
+const buf = new Uint8Array(4);
+function pick(x, y) {
+  cam.setViewOffset(w, hgt, x, y, 1, 1);
+  ren.setRenderTarget(pickRT); ren.setClearColor(0xffffff, 1); ren.clear(); ren.render(pickScene, cam);
+  ren.readRenderTargetPixels(pickRT, 0, 0, 1, 1, buf); ren.setRenderTarget(null); ren.setClearColor(0, 0);
+  cam.clearViewOffset(); cam.updateProjectionMatrix();
+  const hit = buf[0] + buf[1] + buf[2] < 765, z = buf[0] / 255 + buf[1] / 65025 + buf[2] / 16581375;
+  const P = new V3(x / w * 2 - 1, 1 - y / hgt * 2, hit ? z * 2 - 1 : .5).unproject(cam);
+  pick.hit = hit && P.length() < 6; if (pick.hit) return P;
+  const dir = P.sub(cam.position).normalize(), t = S.tgt.clone().sub(cam.position).dot(dir); return cam.position.clone().addScaledVector(dir, t);
+}
+const bound = t => { const r = Math.hypot(t.x, t.z); if (r > 1.9) { t.x *= 1.9 / r; t.z *= 1.9 / r; } t.y = clamp(t.y, -2.6, 1.3); };
+function zoom(f, Q) {
+  const H = homeD(), was = G.dist, d = clamp(was * f, MIN, H), r = d / was;
+  G.tgt.sub(Q).multiplyScalar(r).add(Q);
+  if (r > 1) G.tgt.lerp(home(), clamp(Math.log(r) / Math.log(Math.max(1.0001, H / was)), 0, 1) ** 1.3);
+  G.dist = d; atHome = d >= H * .98; if (!atHome) bound(G.tgt); idle = 0;
+}
+function pan(dx, dy) {
+  if (atHome) return;
+  const k = 2 * TAN * G.dist / hgt; G.tgt.addScaledVector(U.uRight.value, -dx * k).addScaledVector(U.uUp.value, dy * k); bound(G.tgt); idle = 0;
+}
+const goHome = () => { tau = .32; G.el = HOME[2]; atHome = true; idle = 0; };
+const goHeart = () => { tau = .5; G.el = 1.0; G.az += .7; G.dist = 1.0; G.tgt.copy(CORE); atHome = false; idle = 0; };
+
+function touch() {
+  const c = $('c'), P = new Map(); let two = null, Q = null, down = null, tap = null;
+  const xy = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const ready = () => { if (!free && clock > 8.4) release(); return free; };
+  c.addEventListener('pointerdown', e => {
+    try { c.setPointerCapture(e.pointerId); } catch {}
+    P.set(e.pointerId, xy(e)); two = null;
+    down = P.size === 1 ? {t: e.timeStamp, p: xy(e)} : null; if (free) tau = .09;
+    if (!opened && clock > 3.6) opened = true;
+  });
+  c.addEventListener('pointermove', e => {
+    const o = P.get(e.pointerId); if (!o) return; const n = xy(e), dx = n[0] - o[0], dy = n[1] - o[1]; P.set(e.pointerId, n);
+    if (down && Math.hypot(n[0] - down.p[0], n[1] - down.p[1]) > 10) down = null;
+    if (P.size === 1) {
+      if (e.buttons === 2 || e.shiftKey) { if (ready()) pan(dx, dy); return; }
+      if (free) { const k = mix(.0030, .0075, sm(.3, 3, S.dist)); G.az += dx * k; G.el = clamp(G.el + dy * k * .8, -.45, 1.45); idle = 0; }
+      else { off.az += dx * .0075; off.el += dy * .0045; }
+    } else if (P.size === 2 && ready()) {
+      const [a, b] = [...P.values()], g = Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (two) { const x = m[0] - two.m[0], y = m[1] - two.m[1]; pan(x, y); zoom((two.g / g) ** 1.15, Q); } else Q = pick(...m);
+      two = {g, m};
+    }
+  });
+  const up = e => {
+    P.delete(e.pointerId); two = null;
+    if (down && e.type === 'pointerup' && e.timeStamp - down.t < 350) {
+      const p = down.p;
+      if (tap && e.timeStamp - tap.t < 380 && Math.hypot(p[0] - tap.p[0], p[1] - tap.p[1]) < 45 && ready()) {
+        if (near() > .5) goHome(); else { const q = pick(...p); if (pick.hit) { tau = .26; zoom(clamp(.9 / G.dist, .05, .6), q); G.tgt.lerp(q, .6); } else goHeart(); }
+        tap = null;
+      } else tap = {t: e.timeStamp, p};
+    }
+    down = null;
+  };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('lostpointercapture', e => { if (P.has(e.pointerId)) up(e); });
+  const drop = () => { P.clear(); two = down = null; }; addEventListener('blur', drop); document.addEventListener('visibilitychange', drop);
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); hold = true; }); c.addEventListener('webglcontextrestored', () => location.reload());
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  let wheelT = 0, wQ = null;
+  c.addEventListener('wheel', e => { e.preventDefault(); if (!ready()) return; if (!wQ || e.timeStamp - wheelT > 250) wQ = pick(...xy(e)); wheelT = e.timeStamp; tau = .11; zoom(Math.exp(clamp(e.deltaY, -120, 120) * (e.ctrlKey ? .01 : .0022)), wQ); }, {passive: false});
+  for (const g of ['gesturestart', 'gesturechange']) document.addEventListener(g, e => e.preventDefault(), {passive: false});
+  addEventListener('keydown', e => {
+    const k = e.key, go = {'+': 1, '=': 1, '-': 1, ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1}[k]; if (!go || !ready()) return; tau = .15; idle = 0;
+    if (k === '+' || k === '=') zoom(.8, pick(w / 2, hgt / 2)); else if (k === '-') zoom(1.25, S.tgt.clone());
+    else if (k === 'ArrowLeft') G.az += .15; else if (k === 'ArrowRight') G.az -= .15; else G.el = clamp(G.el + (k === 'ArrowUp' ? .1 : -.1), -.45, 1.45);
+  });
+  touch.held = () => P.size > 0;
+}
+$('heart').addEventListener('click', () => near() > .5 ? goHome() : goHeart());
+$('again').addEventListener('click', () => { clock = waited = 0; free = opened = false; off.az = off.el = 0; lastPos = -1; });
+
+/* ---- Döngü ---- */
+let prev = 0, hold = false, slow = 0, seen = 0;
+function tick(dt) {
+  time += dt;
+  if (!free) { if (!opened && clock + dt >= ASM) { clock = ASM; waited += dt; if (waited > 9) opened = true; } else clock = Math.min(END, clock + dt); }
+  if (touch.held()) idle = 0;
+  frame(dt);
+}
+function loop(now) {
+  const real = (now - prev) / 1000, dt = clamp(real, 0, .06); prev = now;
+  if (!hold) {
+    tick(dt);
+    if (real < 1) { slow += (Math.min(real, .15) - slow) * .06; if (++seen > 60 && slow > .026 && dpr > 1.25) { dpr = Math.max(1.25, dpr - .5); size(true); seen = 0; } }   // telefon zorlanırsa çözünürlük düşer
+  }
+  requestAnimationFrame(loop);
+}
+async function start() {
+  try {
+    const load = Promise.all(['Seni s', 'ağşĽęī'].map(t => document.fonts.load('600 90px Fraunces', t))); load.catch(() => {});
+    await Promise.race([load, new Promise(r => setTimeout(r, 4000))]); } catch {}
+  try { dpr = Math.min(devicePixelRatio || 1, 2); build(); } catch (e) {
+    fail(e); return;
+  }
+  touch(); if (calm) { clock = END; opened = true; }
+  prev = performance.now(); requestAnimationFrame(loop);
+}
+start();
+}
+</script>
+</body>
+</html>
