@@ -13,6 +13,7 @@
 <style>
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-italic-latin.woff2) format("woff2")}
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f4fa,#16141d);--ink:light-dark(#2f2942,#d9d4e6);--soft:light-dark(#6b6382,#9f97b5);
 --pick:light-dark(#ebe6f5,#221f2d);--line:light-dark(#ddd6ea,#2e2a3b);
@@ -76,7 +77,8 @@ main{display:flex;flex-direction:column;min-height:calc(100dvh - 51px - env(safe
 .foot .main{flex:1;min-height:50px}
 .foot button:disabled{opacity:.4;cursor:default}
 .small button{background:none;color:var(--soft);font-size:15px;padding:10px 8px}
-#not{margin:auto 0 0;padding-top:32px;text-align:center;color:var(--main)}
+#not{margin:auto 0 0;padding-top:28px;text-align:center;color:var(--main);font:italic 400 23px/1.3 Fraunces,Georgia,serif}
+#not svg{display:block;margin:0 auto 8px}
 .score{font-size:40px;font-weight:600;line-height:1.1;color:var(--main);margin:6px 0}
 </style>
 </head>
@@ -91,7 +93,7 @@ main{display:flex;flex-direction:column;min-height:calc(100dvh - 51px - env(safe
 <button class="main" id="go">Şimdi bu bölümü test et</button>
 </section>
 <section id="test" hidden></section>
-<p id="not">Seni seviyorum</p>
+<p id="not"><svg width="150" height="16" viewBox="0 0 150 16" aria-hidden="true"><path d="M0 8h58M92 8h58" stroke="currentColor" opacity=".35"/><path d="M75 14C66 8 68 2.5 71.5 2.5c1.7 0 2.9 1 3.5 2.3.6-1.3 1.8-2.3 3.5-2.3C82 2.5 84 8 75 14z" fill="currentColor"/></svg>Seni seviyorum sevgilimm</p>
 </main>
 <noscript><p class="in">Bu sayfa için JavaScript açık olmalı.</p></noscript>
 <script>
