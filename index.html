@@ -88,8 +88,8 @@ h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height:
 .iki-yan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px clamp(40px, 8vw, 110px); align-items: center; }
 .ters .iki-yan { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); } .ters .yazi { order: 2; }
 .yazi p { margin-top: 20px; max-width: 29em; font-size: clamp(18px, 1.6vw, 20px); color: #D9D5F2; }
-.b-harita { background: linear-gradient(var(--mor), #1A1250 60%, var(--lac)); }
-.b-ciz { background: linear-gradient(var(--lac), var(--gece)); }
+.b-harita { background: linear-gradient(var(--mor), #1A1250 45%, var(--gece)); }
+.b-ciz .kagit { box-shadow: 0 18px 50px rgba(20, 50, 90, .2); } .b-ciz .sonra .gonder { background: var(--okyanus); color: #fff; } .b-ciz .sonra button.gonder { background: #D3E6F3; color: var(--ink); }
 .b-soru { background: linear-gradient(var(--gece), #1D2C6B); }
 .yildiz { position: absolute; inset: 0; pointer-events: none; opacity: .95; background:
   radial-gradient(1.4px 1.4px at 30px 60px, #fff, #fff0), radial-gradient(1px 1px at 120px 180px, #fff, #fff0), radial-gradient(1.7px 1.7px at 230px 90px, #FFE9C0, #fff0), radial-gradient(1px 1px at 310px 260px, #fff, #fff0), radial-gradient(1.2px 1.2px at 70px 330px, #CFE0FF, #fff0), radial-gradient(1px 1px at 190px 400px, #fff, #fff0), radial-gradient(1.5px 1.5px at 350px 420px, #fff, #fff0); background-size: 390px 470px; }
@@ -115,7 +115,7 @@ h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height:
 .saat { color: #fff; text-shadow: 0 1px 5px rgba(90, 10, 50, .55); display: flex; justify-content: space-between; padding: 0 10px 9px; font-size: 14px; font-weight: 700; }
 .wid { position: relative; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: #FFE3EC; }
 .wid img { width: 100%; height: 100%; }
-.wid span { position: absolute; left: 10px; top: 10px; padding: 3px 10px 4px; border-radius: 99px; background: rgba(20, 16, 30, .68); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.wid span { color: #fff; position: absolute; left: 10px; top: 10px; padding: 3px 10px 4px; border-radius: 99px; background: rgba(20, 16, 30, .68); font-size: 13px; font-weight: 600; line-height: 1.3; }
 .can-ekran .can { position: absolute; left: 50%; bottom: 66px; width: 226px; margin-left: -66px; overflow: hidden; }
 .can-ekran .balon { left: 27%; bottom: 186px; font-size: 19px; }
 .sonra { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding-top: 10px; } .sonra .gonder { margin: 0; display: grid; place-items: center; text-decoration: none; background: #fff; color: var(--ink); font-size: 18px; } .sonra button.gonder { flex: 0 0 38%; background: rgba(255, 255, 255, .16); color: #fff; }.can-ekran .balon::after { left: 82%; }
@@ -277,7 +277,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
 <section class="giris" id="bas">
   <header class="ust">
     <a class="marka" href="#bas"><img src="img/s/simge.webp" width="42" height="42" alt=""><span>CoupleCup<small>Çiftlerin anı defteri</small></span></a>
-    <nav aria-label="Sayfa içi"><a href="#ciz">Dene</a><a href="#ozellikler">Özellikler</a><a href="#sss">Sorular</a></nav>
+    <nav aria-label="Sayfa içi"><a href="#ozellikler">Özellikler</a><a href="#ciz">Dene</a><a href="#sss">Sorular</a></nav>
   </header>
   <div class="soz">
     <h1>İlk öpücüğünüz neredeydi?</h1>
@@ -311,29 +311,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
     <div class="harita">
       <div class="alt" id="igneler"><i style="left:20%;top:17%">Beyoğlu</i><i style="left:52%;top:33%">Üsküdar</i><i style="left:63%;top:62%">Kadıköy</i><i style="left:37%;top:7%">Beşiktaş</i><span class="atif">© OpenMapTiles © OpenStreetMap</span></div>
       <div class="ani" id="ani" aria-live="polite"><p class="yer">Kadıköy İskelesi · 21 Eylül 2024</p><h3>Vapurda ilk öpücük</h3><p>Çaylar soğudu, kimse fark etmedi.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="bolum b-ciz" id="ciz">
-  <div class="yildiz" aria-hidden="true"></div>
-  <div class="ic iki-yan">
-    <div class="yazi">
-      <h2>Bir şey çiz, Can’ın ekranına düşsün</h2>
-      <p>Uygulamada da böyle. Parmağınla çiziyorsun ya da bir fotoğraf çekiyorsun, sevgilinin ana ekranındaki widget’ta beliriyor. O da üstüne çizip geri yollayabiliyor.</p>
-    </div>
-    <div class="oyun" id="oyun">
-      <div class="kagit">
-        <div class="tuval"><canvas id="tuval" width="720" height="720" role="img" aria-label="Çizim kâğıdı"></canvas><div class="ipucu">Buraya çiz.<br>Can’ı çizebilirsin mesela.</div></div>
-        <div class="kalemler"><div id="renkler" role="group" aria-label="Kalem rengi"></div><button class="duz" id="benim">Benim yerime çiz</button><button class="duz" id="sil" hidden>Sil</button></div>
-        <button class="gonder" id="gonder">Can’a gönder</button>
-      </div>
-      <div class="can-ekran">
-        <div class="telefon"><div class="ekran"><div class="saat"><span id="saat">21:04</span><span>CoupleCup</span></div><div class="wid"><img id="widget" alt="Çizdiğin resim Can’ın ana ekranında"><span>Sen · <b id="saat2">21:04</b></span></div></div></div>
-        <svg class="can" id="can2" viewBox="0 0 96 82" aria-hidden="true"></svg>
-        <span class="balon" id="b-can2" role="status"></span>
-        <div class="sonra"><a class="gonder" id="gercek" href="indir/">İndir, ona da yolla</a><button class="gonder" id="tekrar">Bir daha</button></div>
-      </div>
     </div>
   </div>
 </section>
@@ -377,6 +354,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
   </div>
 </section>
 
+<section class="bolum"><div class="ic"><div class="dene">
+  <div><h2>Sevgilin daha indirmedi mi?</h2><p>Önce tek başına gezebilirsin. Beğenirsen ona davet kodunu yollarsın, eşleşirsiniz.</p></div>
+  <svg id="ada2" viewBox="0 0 96 88" aria-hidden="true"></svg>
+</div></div></section>
+
 <section class="bolum" id="sss"><div class="ic sss">
   <div><h2>Merak edilenler</h2><p>Burada yoksa <a href="mailto:twofoxlabs@gmail.com">twofoxlabs@gmail.com</a> adresine yaz, cevaplıyoruz.</p></div>
   <div>
@@ -390,10 +372,27 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
   </div>
 </div></section>
 
-<section class="bolum"><div class="ic"><div class="dene">
-  <div><h2>Sevgilin daha indirmedi mi?</h2><p>Önce tek başına gezebilirsin. Beğenirsen ona davet kodunu yollarsın, eşleşirsiniz.</p></div>
-  <svg id="ada2" viewBox="0 0 96 88" aria-hidden="true"></svg>
-</div></div></section>
+<section class="bolum b-ciz" id="ciz">
+  <div class="ic iki-yan">
+    <div class="yazi">
+      <h2>Bir şey çiz, Can’ın ekranına düşsün</h2>
+      <p>Uygulamada da böyle. Parmağınla çiziyorsun ya da bir fotoğraf çekiyorsun, sevgilinin ana ekranındaki widget’ta beliriyor. O da üstüne çizip geri yollayabiliyor.</p>
+    </div>
+    <div class="oyun" id="oyun">
+      <div class="kagit">
+        <div class="tuval"><canvas id="tuval" width="720" height="720" role="img" aria-label="Çizim kâğıdı"></canvas><div class="ipucu">Buraya çiz.<br>Can’ı çizebilirsin mesela.</div></div>
+        <div class="kalemler"><div id="renkler" role="group" aria-label="Kalem rengi"></div><button class="duz" id="benim">Benim yerime çiz</button><button class="duz" id="sil" hidden>Sil</button></div>
+        <button class="gonder" id="gonder">Can’a gönder</button>
+      </div>
+      <div class="can-ekran">
+        <div class="telefon"><div class="ekran"><div class="saat"><span id="saat">21:04</span><span>CoupleCup</span></div><div class="wid"><img id="widget" alt="Çizdiğin resim Can’ın ana ekranında"><span>Sen · <b id="saat2">21:04</b></span></div></div></div>
+        <svg class="can" id="can2" viewBox="0 0 96 82" aria-hidden="true"></svg>
+        <span class="balon" id="b-can2" role="status"></span>
+        <div class="sonra"><a class="gonder" id="gercek" href="indir/">İndir, ona da yolla</a><button class="gonder" id="tekrar">Bir daha</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="son">
   <div class="ic"><h2>İlk anınızı bu akşam yazın</h2><div class="magaza ">
