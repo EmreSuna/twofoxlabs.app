@@ -12,7 +12,7 @@
     m.classList.add('sec'); iki.classList.add('iki'); iki.textContent = cihaz === 'ios' ? 'Android’de Google Play' : 'iPhone’da App Store'; m.prepend(bir);
   });
   const y = $('yapis').firstElementChild;
-  y.href = cihaz ? document.querySelector(`a[data-m=${cihaz}]`).href : 'indir/?' + etiket; y.lastElementChild.textContent = cihaz === 'ios' ? 'App Store' : cihaz ? 'Google Play' : '';
+  y.href = cihaz ? document.querySelector(`a[data-m=${cihaz}]`).href : '/indir/?' + etiket; y.lastElementChild.textContent = cihaz === 'ios' ? 'App Store' : cihaz ? 'Google Play' : '';
   $('gercek').href = y.href;
   const gorunen = new Set(), goz = new IntersectionObserver((l) => { l.forEach((e) => gorunen[e.isIntersecting ? 'add' : 'delete'](e.target)); $('yapis').classList.toggle('var', !gorunen.size); });
   [document.querySelector('.giris'), document.querySelector('.son'), $('oyun')].forEach((e) => goz.observe(e));
