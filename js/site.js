@@ -13,7 +13,7 @@
   });
   const y = $('yapis').firstElementChild;
   y.href = cihaz ? document.querySelector(`a[data-m=${cihaz}]`).href : 'indir/?' + etiket; y.lastElementChild.textContent = cihaz === 'ios' ? 'App Store' : cihaz ? 'Google Play' : '';
-  $('gercek').href = $('deneIndir').href = y.href;
+  $('gercek').href = y.href;
   const gorunen = new Set(), goz = new IntersectionObserver((l) => { l.forEach((e) => gorunen[e.isIntersecting ? 'add' : 'delete'](e.target)); $('yapis').classList.toggle('var', !gorunen.size); });
   [document.querySelector('.giris'), document.querySelector('.son'), $('oyun')].forEach((e) => goz.observe(e));
 

@@ -171,10 +171,6 @@ h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height:
 .gunduz { position: relative; margin-top: -34px; border-radius: 34px 34px 0 0; background: #F1F8FD; color: var(--ink); }
 .gunduz .bolum { padding: clamp(66px, 9vw, 120px) 0 0; }
 .gunduz .yazi p, .kisa { color: var(--soluk); }
-.ekranlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 38px; }
-.ekranlar img { width: 100%; border-radius: 28px; box-shadow: 0 0 0 7px #17131F, 0 18px 40px rgba(20, 50, 90, .2); }
-.ekranlar figure { padding: 7px; } .ekranlar figcaption { margin-top: 20px; text-align: center; font-weight: 600; font-size: 17px; }
-.ikinci { margin-top: clamp(66px, 9vw, 120px); max-width: 15em; }
 .karolar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 38px; }
 .karo { position: relative; display: flex; flex-direction: column; min-height: 236px; padding: 20px 22px 22px; border-radius: 30px; background: #fff; overflow: hidden; }
 .karo.genis { grid-column: span 2; }
@@ -194,7 +190,6 @@ h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height:
 .dene { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 50px; align-items: end; padding: clamp(28px, 5vw, 56px) clamp(24px, 5vw, 60px) 0; border-radius: 40px; background: #BFE0F5; overflow: hidden; }
 .dene > div { padding-bottom: clamp(28px, 5vw, 56px); }
 .dene p { margin-top: 16px; max-width: 32em; font-size: 19px; color: #24476A; }
-.tek { display: inline-block; margin-top: 22px; padding: 15px 26px 16px; border-radius: 18px; background: var(--okyanus); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
 .dene svg { width: clamp(220px, 27vw, 330px); overflow: visible; }
 
 .sss { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 30px 70px; align-items: start; }
@@ -228,7 +223,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
   .iki-yan, .ters .iki-yan { grid-template-columns: minmax(0, 1fr); } .ters .yazi { order: 0; }
   .harita, .oyun, .soru { max-width: 480px; width: 100%; margin: 0 auto; }
   .karolar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ekranlar { display: flex; gap: 14px; margin-left: -22px; margin-right: -22px; padding: 0 22px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 22px; scrollbar-width: none; } .ekranlar::-webkit-scrollbar { display: none; } .ekranlar figure { flex: 0 0 min(70%, 300px); scroll-snap-align: start; }
   .sss { grid-template-columns: minmax(0, 1fr); }
   .yapis { position: fixed; z-index: 20; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); display: block; transform: translateY(160%); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
   .yapis.var { transform: none; visibility: visible; transition: transform .3s; }
@@ -243,7 +237,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
   .soz { padding-left: 18px; padding-right: 18px; }
   .giris .magaza a { min-width: 0; flex: 1 1 0; padding: 9px 8px 11px; font-size: 16.5px; white-space: nowrap; }
   .giris .magaza.sec { flex-direction: column; align-items: center; gap: 8px; } .giris .magaza.sec a { flex: none; min-width: 256px; font-size: 19px; } .giris .magaza.sec a.iki { min-width: 0; min-height: 44px; padding: 10px 20px; font-size: 16px; }
-  .ekranlar { margin-left: -18px; margin-right: -18px; padding: 0 18px 6px; scroll-padding: 18px; }
   .bolum { padding: 68px 0; } .gunduz .bolum { padding-top: 60px; } .oyun { height: 548px; } .giris .balon { font-size: 16px; padding: 7px 13px 9px; border-radius: 16px; }
   .dene { grid-template-columns: minmax(0, 1fr); } .dene > div { padding-bottom: 8px; } .dene svg { margin: 0 auto; }
   .karolar { gap: 10px; } .karo { padding: 17px 17px 19px; min-height: 214px; border-radius: 26px; } .karo .buyuk { font-size: 48px; } .karo #krono { font-size: 39px; } .karo h3 { font-size: 20px; } .karo p { font-size: 16px; }
@@ -372,9 +365,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
 <div class="gunduz">
 <section class="bolum" id="ozellikler">
   <div class="ic">
-    <h2>Uygulamanın içi böyle</h2>
-    <div class="ekranlar" tabindex="0" role="group" aria-label="Uygulama ekranları"><figure><img src="img/s/e-ana.webp" width="600" height="830" loading="lazy" alt="CoupleCup ana sayfası: 620 gündür birlikte, Günün Sorusu, Mektuplar, Özel Günler, Anılar, Planlar"><figcaption>Ana sayfa</figcaption></figure><figure><img src="img/s/e-anilar.webp" width="600" height="830" loading="lazy" alt="Anılar ekranı: tarihlerine göre dizilmiş yazılı anılar"><figcaption>Anılar</figcaption></figure><figure><img src="img/s/e-soru.webp" width="600" height="830" loading="lazy" alt="Günün Sorusu ekranı: Ada’nın ve Can’ın cevapları alt alta"><figcaption>Günün Sorusu</figcaption></figure><figure><img src="img/s/e-mektup.webp" width="600" height="830" loading="lazy" alt="Mühürlü mektup ekranı: açılmasına kalan gün, saat ve dakika"><figcaption>Mühürlü mektup</figcaption></figure></div>
-    <h2 class="ikinci">Ne yesek, ne zaman boşuz, kaç gün oldu</h2>
+    <h2>Ne yesek, ne zaman boşuz, kaç gün oldu</h2>
     <div class="karolar">
       <div class="karo k-sari genis"><div class="carkS"><button class="cark" id="cark" aria-label="Çarkı çevir"></button><output id="carkSonuc">Çevirmek için dokun</output></div><h3>Bu akşam ne yesek?</h3><p>“Fark etmez” cevabı üçüncü kez gelince çarkı çevirin.</p></div>
       <div class="karo k-yesil"><div class="buyuk">3 gün</div><h3>Buluşmaya kaldı</h3><p>Tarihi ikiniz de onaylayın, yerini haritada seçin.</p></div>
@@ -386,23 +377,23 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
   </div>
 </section>
 
-<section class="bolum"><div class="ic"><div class="dene">
-  <div><h2>Sevgilin daha indirmedi mi?</h2><p>“Eşleşmeden dene”ye bas, örnek anıları ve mektupları tek başına gez. Beğenirsen ona davet kodunu yolla, o da girince eşleşirsiniz. Kodu açınca denemede yazdıkların silinir.</p><a class="tek" id="deneIndir" href="indir/">İndir, tek başına dene</a></div>
-  <svg id="ada2" viewBox="0 0 96 88" aria-hidden="true"></svg>
-</div></div></section>
-
 <section class="bolum" id="sss"><div class="ic sss">
   <div><h2>Merak edilenler</h2><p>Burada yoksa <a href="mailto:twofoxlabs@gmail.com">twofoxlabs@gmail.com</a> adresine yaz, cevaplıyoruz.</p></div>
   <div>
-    <details><summary>Yazdıklarımızı kim görüyor?</summary><p>Uygulamada yalnız sen ve sevgilin görürsünüz. Yazdıklarınız telefonla sunucu arasında şifreli gider, Almanya’daki sunucularda şifreli diskte saklanır. Uçtan uca şifreleme kullanmıyoruz, yani bir arıza ya da bakım gerektiğinde sistemi yöneten kişi verilere teknik olarak erişebilir. Bu erişimi günlük işlerde kullanmıyoruz. Reklam göstermiyoruz, verinizi satmıyoruz.</p></details>
-    <details><summary>Nasıl eşleşiyoruz?</summary><p>Biriniz uygulamada davet kodu oluşturup öbürüne yollar. O da kodu kendi telefonuna girer. Kod 24 saat geçerlidir ve bir kez kullanılır, süresi dolarsa yenisini alırsın.</p></details>
-    <details><summary>Sevgilim mühürlü mektubu önceden okuyabilir mi?</summary><p>Okuyamaz. Açılış saatine kadar mektubun ne başlığı ne metni onun telefonuna iner.</p></details>
-    <details><summary>Ayrılırsak ne olur?</summary><p>Biriniz eşleşmeyi bitirirse ortak alanınız 6 ay kilitli bekler. Bu sürede yeniden eşleşirseniz kaldığınız yerden devam edersiniz. 6 ay dolunca her şey kalıcı olarak silinir. Beklerken ikiniz de yazdıklarınızın kopyasını indirebilirsiniz.</p></details>
-    <details><summary>Birimiz iPhone, öbürümüz Android kullanıyor, olur mu?</summary><p>Olur, eşleşirsiniz ve çizimleriniz birbirinizin ana ekranına düşer. Android sürümü şimdilik yalnız Türkiye’de.</p></details>
-    <details><summary>Fotoğraf yollayabiliyor muyuz?</summary><p>Evet, çektiğin ya da galeriden seçtiğin fotoğraf sevgilinin widget’ına düşer. Uygulama seçmediğin fotoğraflara bakmaz. Fotoğraf albümü yok, anılarınızı yazıyla tutuyorsunuz.</p></details>
-    <details><summary>Hesabımı nasıl silerim?</summary><p>Uygulamada Ayarlar’daki “Hesabı sil” düğmesiyle. Uygulamaya giremiyorsan hesabının kayıtlı olduğu e-postadan bize yaz, biz sileriz. Neyin ne kadar tutulduğu <a href="gizlilik.html#hesap-silme">gizlilik politikasında</a> yazıyor.</p></details>
+    <details><summary>Yazdıklarımızı kim görüyor?</summary><p>Uygulamada yalnız sen ve sevgilin görürsünüz. Yazdıklarınız şifreli saklanır, uçtan uca şifreleme kullanmıyoruz. Reklam göstermiyoruz, verinizi satmıyoruz.</p></details>
+    <details><summary>Nasıl eşleşiyoruz?</summary><p>Biriniz uygulamada davet kodu oluşturup öbürüne yollar. O da kodu kendi telefonuna girer.</p></details>
+    <details><summary>Sevgilim mühürlü mektubu önceden okuyabilir mi?</summary><p>Okuyamaz, yalnız açılış saatinden sonra okuyabilir.</p></details>
+    <details><summary>Ayrılırsak ne olur?</summary><p>Yazdıklarınız 6 ay kilitli bekler. Bu sürede yeniden eşleşirseniz kaldığınız yerden devam edersiniz, sonra silinir.</p></details>
+    <details><summary>Birimiz iPhone, öbürümüz Android kullanıyor, olur mu?</summary><p>Olur. Android sürümü şimdilik yalnız Türkiye’de.</p></details>
+    <details><summary>Fotoğraf yollayabiliyor muyuz?</summary><p>Evet, çektiğin ya da galeriden seçtiğin fotoğraf sevgilinin ana ekranına düşer.</p></details>
+    <details><summary>Hesabımı nasıl silerim?</summary><p>Uygulamada Ayarlar’dan silersin. Giremiyorsan bize yaz. Ayrıntısı <a href="gizlilik.html#hesap-silme">gizlilik politikasında</a>.</p></details>
   </div>
 </div></section>
+
+<section class="bolum"><div class="ic"><div class="dene">
+  <div><h2>Sevgilin daha indirmedi mi?</h2><p>Önce tek başına gezebilirsin. Beğenirsen ona davet kodunu yollarsın, eşleşirsiniz.</p></div>
+  <svg id="ada2" viewBox="0 0 96 88" aria-hidden="true"></svg>
+</div></div></section>
 
 <section class="son">
   <div class="ic"><h2>İlk anınızı bu akşam yazın</h2><div class="magaza ">
