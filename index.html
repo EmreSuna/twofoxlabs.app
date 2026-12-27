@@ -61,6 +61,7 @@ h1 { max-width: 13em; margin: 0 auto; text-wrap: balance; font-size: clamp(34px,
 h2 { font-size: clamp(34px, 4.4vw, 54px); }
 .kart p { margin: 18px 0 24px; max-width: 27em; font-size: 19px; line-height: 1.45; color: var(--soluk); }
 .dugme { display: flex; flex-wrap: wrap; gap: 10px; } .dugme a { display: grid; place-items: center; min-height: 54px; padding: 8px 22px; border-radius: 18px; background: #E3F0F8; font-weight: 700; letter-spacing: -.02em; text-decoration: none; text-align: center; }
+.dugme a:not(:first-child) { display: flex; justify-content: center; align-items: center; gap: 10px; } .lg { flex: none; width: 21px; height: 24px; }
 .dugme a:first-child { flex: 1 0 100%; background: var(--okyanus); color: #fff; font-size: 20px; min-height: 60px; } .dugme a:not(:first-child) { flex: 1 1 0; font-size: 17px; white-space: nowrap; }
 .kart .resim { min-height: 270px; background: url(/img/s/kapak.jpg) 50% 100% / cover; }
 .alt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 70px; padding-top: clamp(56px, 7vw, 90px); padding-bottom: clamp(56px, 7vw, 90px); }
@@ -148,7 +149,7 @@ footer { background: #0F3350; color: #C9DFEE; font-size: 16px; } footer .ic { pa
     <div class="yazi">
       <div class="ad"><img src="/img/s/simge.webp" width="64" height="64" alt=""><h2>CoupleCup</h2></div>
       <p>Çiftlerin anı defteri. Anılarınızı haritaya yazın, çizdiğin resim sevgilinin ana ekranına düşsün.</p>
-      <div class="dugme"><a href="/couplecup/">CoupleCup’a git</a><a href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store</a><a href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dtwofoxlabs">Google Play</a></div>
+      <div class="dugme"><a href="/couplecup/">CoupleCup’a git</a><a href="https://apps.apple.com/tr/app/couplecup/id6824533106"><svg class="lg" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a><a href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dtwofoxlabs"><svg class="lg" viewBox="20 0 472 512" aria-hidden="true"><path fill="#4285F4" d="M47 0C34 6.800 25.300 19.200 25.300 35.300v441.300c0 16.100 8.700 28.500 21.700 35.300l256.600-256L47 0z"/><path fill="#EA4335" d="M325.300 234.300L104.600 13l280.800 161.200-60.100 60.100z"/><path fill="#FBBC04" d="M472.200 225.600l-58.900-34.100-65.700 64.500 65.700 64.500 60.100-34.100c18-14.300 18-46.500-1.200-60.800z"/><path fill="#34A853" d="M104.600 499l280.800-161.200-60.100-60.100L104.600 499z"/></svg>Google Play</a></div>
     </div>
     <div class="resim" role="img" aria-label="Ada ile Can gün batımında Boğaz kıyısında çay içiyor"></div>
   </section>

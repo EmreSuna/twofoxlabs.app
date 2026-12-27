@@ -9,7 +9,7 @@
   document.querySelectorAll('a[data-m=android]').forEach((a) => { a.href += '&referrer=' + encodeURIComponent(etiket); });
   if (cihaz) document.querySelectorAll('.magaza').forEach((m) => {
     const bir = m.querySelector(`[data-m=${cihaz}]`), iki = m.querySelector(`a:not([data-m=${cihaz}])`);
-    m.classList.add('sec'); iki.classList.add('iki'); iki.textContent = cihaz === 'ios' ? 'Android’de Google Play' : 'iPhone’da App Store'; m.prepend(bir);
+    m.classList.add('sec'); iki.classList.add('iki'); iki.lastElementChild.textContent = cihaz === 'ios' ? 'Android’de Google Play' : 'iPhone’da App Store'; m.prepend(bir);
   });
   const y = $('yapis').firstElementChild;
   y.href = cihaz ? document.querySelector(`a[data-m=${cihaz}]`).href : '/indir/?' + etiket; y.lastElementChild.textContent = cihaz === 'ios' ? 'App Store' : cihaz ? 'Google Play' : '';

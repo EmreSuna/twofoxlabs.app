@@ -63,10 +63,11 @@ h2 { font-size: clamp(36px, 5.4vw, 66px); }
 h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height: .98; text-shadow: 0 2px 30px rgba(40, 10, 70, .35); }
 .soz p { max-width: 34em; margin: 16px auto 0; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.42; font-weight: 500; text-wrap: balance; text-shadow: 0 1px 14px rgba(50, 10, 60, .5); }
 .magaza { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-.magaza a { min-width: 216px; padding: 10px 26px 12px; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; text-align: center; font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; box-shadow: 0 10px 28px rgba(40, 8, 60, .28); transition: transform .18s; }
+.magaza a { display: flex; align-items: center; justify-content: center; gap: 13px; min-width: 216px; padding: 10px 24px 12px; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; text-align: left; font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; box-shadow: 0 10px 28px rgba(40, 8, 60, .28); transition: transform .18s; }
+.lg { flex: none; width: 27px; height: 30px; } .iki .lg { width: 20px; height: 22px; }
 .magaza small { display: block; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--soluk); }
 .magaza a:hover { transform: translateY(-2px); } .magaza a:active { transform: scale(.97); }
-.magaza.sec a.iki { display: grid; place-items: center; min-width: 0; min-height: 46px; padding: 13px 20px; background: rgba(42, 14, 74, .72); color: #fff; box-shadow: none; font-size: 17px; font-weight: 600; }
+.magaza.sec a.iki { gap: 9px; min-width: 0; min-height: 46px; padding: 13px 20px; background: rgba(42, 14, 74, .72); color: #fff; box-shadow: none; font-size: 17px; font-weight: 600; }
 .magaza.sec a.iki small { display: none; }
 
 .giris::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(rgba(48, 18, 88, .5), rgba(60, 20, 90, .42) 34%, rgba(60, 20, 90, 0) 47%); }
@@ -89,6 +90,7 @@ h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height:
 .ters .iki-yan { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); } .ters .yazi { order: 2; }
 .yazi p { margin-top: 20px; max-width: 29em; font-size: clamp(18px, 1.6vw, 20px); color: #D9D5F2; }
 .b-harita { background: linear-gradient(var(--mor), #1A1250 45%, var(--gece)); }
+.b-ciz .magaza { justify-content: flex-start; } .b-ciz .magaza a { box-shadow: none; } .son .magaza a:not(.iki) .lg, .b-ciz .magaza a:not(.iki) .lg { padding: 0; } .b-ciz .magaza [data-m=android]:not(.iki) .lg, .son .magaza [data-m=android]:not(.iki) .lg { box-sizing: content-box; width: 22px; height: 24px; padding: 7px 6px 7px 8px; border-radius: 11px; background: #fff; }
 .b-ciz .kagit { box-shadow: 0 18px 50px rgba(20, 50, 90, .2); } .b-ciz .sonra .gonder { background: var(--okyanus); color: #fff; } .b-ciz .sonra button.gonder { background: #D3E6F3; color: var(--ink); }
 .b-soru { background: linear-gradient(var(--gece), #1D2C6B); }
 .yildiz { position: absolute; inset: 0; pointer-events: none; opacity: .95; background:
@@ -203,7 +205,7 @@ details p { padding: 0 34px 22px 0; }
 
 .son { position: relative; margin-top: clamp(80px, 10vw, 140px); padding-top: 40px; text-align: center; overflow: hidden; background: linear-gradient(#F1F8FD, #A9DDF5 55%, #D8F1FC 70%); }
 .son .ic { position: relative; z-index: 3; }
-.son .magaza a, .yapis a { background: var(--okyanus); color: #fff; } .son .magaza small, .yapis small { color: #CBE6F6; } .son .magaza.sec a.iki { background: #fff; color: var(--ink); }
+.son .magaza a, .b-ciz .magaza a, .yapis a { background: var(--okyanus); color: #fff; } .son .magaza small, .b-ciz .magaza small, .yapis small { color: #CBE6F6; } .son .magaza.sec a.iki, .b-ciz .magaza.sec a.iki { background: #fff; color: var(--ink); }
 .qr { display: none; margin: 26px auto 0; align-items: center; justify-content: center; gap: 16px; text-align: left; font-size: 17px; font-weight: 600; line-height: 1.35; } .qr img { width: 104px; height: 104px; padding: 9px; border-radius: 16px; background: #fff; }
 .manzara { position: relative; height: clamp(330px, 36vw, 640px); margin-top: 26px; }
 .manzara img { position: absolute; left: 50%; transform: translateX(-50%); max-width: none; }
@@ -281,10 +283,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
   </header>
   <div class="soz">
     <h1>İlk öpücüğünüz neredeydi?</h1>
-    <p>Yerini ve gününü birlikte yazın, anı haritanızda dursun. Çizdiğin resim onun ana ekranına düşsün. Reklam yok.</p>
+    <p>Yerini asla unutmayın, anı haritanızda dursun. Reklam yok.</p>
     <div class="magaza ">
-        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><small>iPhone için</small>App Store’dan indir</a>
-        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><small>Android için</small>Google Play’den indir</a>
+        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><svg class="lg" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>iPhone için</small>App Store’dan indir</span></a>
+        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><svg class="lg" viewBox="20 0 472 512" aria-hidden="true"><path fill="#4285F4" d="M47 0C34 6.800 25.300 19.200 25.300 35.300v441.300c0 16.100 8.700 28.500 21.700 35.300l256.600-256L47 0z"/><path fill="#EA4335" d="M325.300 234.300L104.600 13l280.800 161.200-60.100 60.100z"/><path fill="#FBBC04" d="M472.200 225.600l-58.900-34.100-65.700 64.500 65.700 64.500 60.100-34.100c18-14.300 18-46.500-1.200-60.800z"/><path fill="#34A853" d="M104.600 499l280.800-161.200-60.100-60.100L104.600 499z"/></svg><span><small>Android için</small>Google Play’den indir</span></a>
       </div>
   </div>
   <div class="sahne" aria-hidden="true">
@@ -377,6 +379,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
     <div class="yazi">
       <h2>Bir şey çiz, Can’ın ekranına düşsün</h2>
       <p>Uygulamada da böyle. Parmağınla çiziyorsun ya da bir fotoğraf çekiyorsun, sevgilinin ana ekranındaki widget’ta beliriyor. O da üstüne çizip geri yollayabiliyor.</p>
+      <div class="magaza ">
+        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><svg class="lg" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>iPhone için</small>App Store’dan indir</span></a>
+        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><svg class="lg" viewBox="20 0 472 512" aria-hidden="true"><path fill="#4285F4" d="M47 0C34 6.800 25.300 19.200 25.300 35.300v441.300c0 16.100 8.700 28.500 21.700 35.300l256.600-256L47 0z"/><path fill="#EA4335" d="M325.300 234.300L104.600 13l280.800 161.200-60.100 60.100z"/><path fill="#FBBC04" d="M472.200 225.600l-58.900-34.100-65.700 64.500 65.700 64.500 60.100-34.100c18-14.300 18-46.500-1.200-60.800z"/><path fill="#34A853" d="M104.600 499l280.800-161.200-60.100-60.100L104.600 499z"/></svg><span><small>Android için</small>Google Play’den indir</span></a>
+      </div>
     </div>
     <div class="oyun" id="oyun">
       <div class="kagit">
@@ -396,8 +402,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { pad
 
 <section class="son">
   <div class="ic"><h2>İlk anınızı bu akşam yazın</h2><div class="magaza ">
-        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><small>iPhone için</small>App Store’dan indir</a>
-        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><small>Android için</small>Google Play’den indir</a>
+        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><svg class="lg" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>iPhone için</small>App Store’dan indir</span></a>
+        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><svg class="lg" viewBox="20 0 472 512" aria-hidden="true"><path fill="#4285F4" d="M47 0C34 6.800 25.300 19.200 25.300 35.300v441.300c0 16.100 8.700 28.500 21.700 35.300l256.600-256L47 0z"/><path fill="#EA4335" d="M325.300 234.300L104.600 13l280.800 161.200-60.100 60.100z"/><path fill="#FBBC04" d="M472.200 225.600l-58.900-34.100-65.700 64.500 65.700 64.500 60.100-34.100c18-14.300 18-46.500-1.200-60.800z"/><path fill="#34A853" d="M104.600 499l280.800-161.200-60.100-60.100L104.600 499z"/></svg><span><small>Android için</small>Google Play’den indir</span></a>
       </div>
     <div class="qr"><img src="/img/qr.svg" alt="CoupleCup indirme bağlantısının karekodu" width="104" height="104" loading="lazy"><span>Telefonunun kamerasını tut,<br>kendi mağazan açılsın.</span></div></div>
   <div class="manzara" aria-hidden="true"><img class="u" src="/img/s/ufuk-gunduz.webp" alt="" loading="lazy"><img class="d" src="/img/s/deniz-gunduz.webp" alt="" loading="lazy"><img class="p" src="/img/s/piknik.webp" alt="" loading="lazy"></div>
