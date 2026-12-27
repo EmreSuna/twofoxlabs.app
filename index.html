@@ -2,297 +2,260 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoupleCup · Two Fox Labs</title>
-<meta name="description" content="CoupleCup, iki kişilik ortak bir defter: günün sorusu, mühürlü mektuplar, anılar ve birlikte yapılacaklar. Two Fox Labs, Gaziantep’te bağımsız çalışan küçük bir uygulama stüdyosu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoupleCup: Çift Uygulaması | Anı defteri, harita ve widget</title>
+<meta name="description" content="İlk buluşmanızı, ilk öpücüğünüzü yeriyle ve günüyle birlikte yazın, anı haritanızda dursun. Çizdiğin resim sevgilinin ana ekranına düşsün. iPhone ve Android’de, reklamsız.">
 <link rel="canonical" href="https://twofoxlabs.app/">
+<meta name="apple-itunes-app" content="app-id=6824533106">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:site_name" content="Two Fox Labs">
-<meta property="og:title" content="CoupleCup · Two Fox Labs">
-<meta property="og:description" content="İki kişilik ortak bir defter. Günün sorusu, mühürlü mektuplar, anılar. Reklam yok.">
+<meta property="og:site_name" content="CoupleCup">
+<meta property="og:title" content="İlk öpücüğünüz neredeydi?">
+<meta property="og:description" content="CoupleCup, çiftlerin anı defteri. Anılarınız haritada, çizdiğin resim sevgilinin ana ekranında.">
 <meta property="og:url" content="https://twofoxlabs.app/">
-<meta property="og:image" content="https://twofoxlabs.app/og.png">
+<meta property="og:image" content="https://twofoxlabs.app/img/s/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Başlarını birbirine yaslamış iki tilki ve CoupleCup yazısı">
+<meta property="og:image:alt" content="Ada ile Can gün batımında Boğaz kıyısında çay içiyor, bir martı simidi kaçırıyor">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F0E8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#4A2A78">
+<link rel="icon" href="img/s/simge.png" type="image/png">
+<link rel="apple-touch-icon" href="img/s/simge.png">
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/s/ufuk.webp" as="image" type="image/webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"CoupleCup","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","url":"https://twofoxlabs.app/","image":"https://twofoxlabs.app/img/s/og.jpg","inLanguage":"tr","publisher":{"@type":"Organization","name":"Two Fox Labs","email":"twofoxlabs@gmail.com"},"sameAs":["https://apps.apple.com/tr/app/couplecup/id6824533106","https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"]}</script>
 <style>
-  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 700; font-display: swap;
-    src: url(fonts/fraunces-latin.woff2) format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 700; font-display: swap;
-    src: url(fonts/fraunces-latin-ext.woff2) format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300 700; font-display: swap;
-    src: url(fonts/fraunces-italic-latin.woff2) format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300 700; font-display: swap;
-    src: url(fonts/fraunces-italic-latin-ext.woff2) format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
     src: url(fonts/instrument-sans-latin.woff2) format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
     src: url(fonts/instrument-sans-latin-ext.woff2) format("woff2");
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-  :root {
-    --paper: #F5F0E8; --card: #FCFAF6; --ink: #1E1A16; --body: #3A332C; --muted: #6E655B; --line: #DDD3C5;
-    --fox: #C8552B; --fox-text: #A9441E; --btn: #A9441E; --btn-text: #FFFFFF;
-    --ocean: #2F9BD8; --ocean-deep: #1A6A9E; --stage: #DCEAF3; --bezel: #1E1A16; --spark: #FFFFFF;
-    --moon: #ECE2D2; --star: #D9A441; --ground: #E6DBCB; --avatar: #FBE3EC; --avatar-text: #C2255C; --screen: #FFFFFF; --screen-ink: #1E1A16;
-    --shadow: 0 1px 0 rgba(30, 26, 22, .04), 0 12px 32px -12px rgba(30, 26, 22, .22);
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #171412; --card: #211D1A; --ink: #F1EAE0; --body: #D6CEC3; --muted: #A1978B; --line: #36302A;
-      --fox: #E07A4C; --fox-text: #EE9670; --btn: #E07A4C; --btn-text: #171412;
-      --ocean-deep: #7CC3EC; --stage: #16212B; --bezel: #050404; --spark: #2F9BD8;
-      --moon: #221D19; --star: #E8C27A; --ground: #0F0D0B; --avatar: #3A2530; --avatar-text: #F3A6C4; --screen: #141316; --screen-ink: #F4F4F5;
-      --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 36px -14px rgba(0, 0, 0, .7);
-    }
-  }
+:root { --ink: #1B1440; --soluk: #565175; --okyanus: #1A6A9E; --pembe: #C2255C; --mor: #1E0C2C; --lac: #0F1546; --gece: #080C2C;
+  --u: calc(.30px + .0145vw); --k: 28px; --golge: 0 18px 50px rgba(8, 6, 40, .35); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--gece); color: #fff; font: 400 18px/1.55 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; } img { height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kagit :focus-visible, .harita :focus-visible, .soru .ana :focus-visible { outline-color: var(--okyanus) !important; }
+:focus-visible { outline: 3px solid #FFD98A; outline-offset: 3px; border-radius: 10px; }
+.gunduz :focus-visible { outline-color: var(--okyanus); }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; line-height: 1.03; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5.4vw, 66px); }
+.ic { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  /* İki tilki: kızıl (a) ve gümüş (b); koyu modda b kutup tilkisi olur */
-  .fa { --fur: #C8552B; --fur2: #B04820; --tail: #B54A22; --tail2: #9E3F1C; --sock: #3A2A22; --ear: #FBE9D6;
+/* ── giriş: gün batımı ── */
+.giris { position: relative; min-height: max(620px, 100vh); min-height: max(620px, 100svh); overflow: hidden; background: linear-gradient(#3F2470 0, #7F3384 30%, #D2557A 52%, #FF8A5C 66%, #FFC97C 76%); text-align: center; }
+.ust { position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 16px 22px; }
+.marka { display: flex; align-items: center; gap: 11px; text-decoration: none; text-align: left; font-weight: 700; font-size: 20px; line-height: 1.1; letter-spacing: -.02em; }
+.marka img { width: 42px; height: 42px; border-radius: 11px; }
+.marka small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.ust nav { display: flex; gap: 26px; font-size: 16px; font-weight: 600; }
+.ust nav a { text-decoration: none; padding: 10px 0; }
+.ust nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.soz { position: relative; z-index: 6; padding: 22px 22px 0; padding: clamp(14px, 3.4svh, 46px) 22px 0; }
+h1 { font-size: clamp(42px, 11.4vw, 92px); letter-spacing: -.045em; line-height: .98; text-shadow: 0 2px 30px rgba(40, 10, 70, .35); }
+.soz p { max-width: 34em; margin: 16px auto 0; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.42; font-weight: 500; text-wrap: balance; text-shadow: 0 1px 14px rgba(50, 10, 60, .5); }
+.magaza { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.magaza a { min-width: 216px; padding: 10px 26px 12px; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; text-align: center; font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; box-shadow: 0 10px 28px rgba(40, 8, 60, .28); transition: transform .18s; }
+.magaza small { display: block; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--soluk); }
+.magaza a:hover { transform: translateY(-2px); } .magaza a:active { transform: scale(.97); }
+.magaza.sec a.iki { display: grid; place-items: center; min-width: 0; min-height: 46px; padding: 13px 20px; background: rgba(42, 14, 74, .72); color: #fff; box-shadow: none; font-size: 17px; font-weight: 600; }
+.magaza.sec a.iki small { display: none; }
+
+.giris::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(rgba(48, 18, 88, .5), rgba(60, 20, 90, .42) 34%, rgba(60, 20, 90, 0) 47%); }
+.sahne { position: absolute; inset: 0; z-index: 1; }
+.sahne > * { position: absolute; left: calc(50% + (var(--x) - 603) * var(--u)); bottom: calc((2622 - var(--y)) * var(--u) - var(--alt, 0px)); width: calc(var(--w) * var(--u)); max-width: none; }
+.gunes { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #FFF6CF 0 17%, #FFE7A8 24%, rgba(255, 214, 130, .5) 27%, rgba(255, 190, 110, 0) 68%); }
+.sahne .deniz { left: 50%; width: max(100%, calc(3900 * var(--u))); height: calc(836 * var(--u)); transform: translateX(-50%); }
+.vapur { animation: vapur 90s linear infinite alternate; }
+@keyframes vapur { to { transform: translateX(calc(-620 * var(--u))); } }
+.martiS { animation: sus 5s ease-in-out infinite alternate; transform-origin: 40% 60%; }
+@keyframes sus { from { transform: translate(0, 5px) rotate(-1.5deg); } to { transform: translate(8px, -7px) rotate(2deg); } }
+.cift { overflow: visible; pointer-events: none; } .cift .kukla { pointer-events: all; cursor: pointer; }
+.balon { position: absolute; z-index: 5; width: max-content !important; padding: 9px 17px 11px; white-space: pre; text-align: center; border-radius: 20px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; box-shadow: 0 8px 22px rgba(20, 4, 40, .3); transform: translateX(-50%) scale(0); transform-origin: 50% 120%; transition: transform .22s cubic-bezier(.3, 1.7, .5, 1); }
+.balon::after { content: ""; position: absolute; left: 50%; bottom: -10px; margin-left: -9px; border: 9px solid transparent; border-top: 12px solid #fff; border-bottom: 0; }
+.balon.var { transform: translateX(-50%) scale(1); }
+
+/* ── gece bölümleri ── */
+.bolum { position: relative; padding: clamp(76px, 11vw, 150px) 0; }
+.iki-yan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px clamp(40px, 8vw, 110px); align-items: center; }
+.ters .iki-yan { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); } .ters .yazi { order: 2; }
+.yazi p { margin-top: 20px; max-width: 29em; font-size: clamp(18px, 1.6vw, 20px); color: #D9D5F2; }
+.b-harita { background: linear-gradient(var(--mor), #1A1250 60%, var(--lac)); }
+.b-ciz { background: linear-gradient(var(--lac), var(--gece)); }
+.b-soru { background: linear-gradient(var(--gece), #1D2C6B); }
+.yildiz { position: absolute; inset: 0; pointer-events: none; opacity: .95; background:
+  radial-gradient(1.4px 1.4px at 30px 60px, #fff, #fff0), radial-gradient(1px 1px at 120px 180px, #fff, #fff0), radial-gradient(1.7px 1.7px at 230px 90px, #FFE9C0, #fff0), radial-gradient(1px 1px at 310px 260px, #fff, #fff0), radial-gradient(1.2px 1.2px at 70px 330px, #CFE0FF, #fff0), radial-gradient(1px 1px at 190px 400px, #fff, #fff0), radial-gradient(1.5px 1.5px at 350px 420px, #fff, #fff0); background-size: 390px 470px; }
+
+/* çizim oyunu */
+.oyun { position: relative; height: 590px; width: 100%; max-width: 440px; margin: 0 auto; }
+.kagit { position: absolute; inset: 0 0 auto; padding: 14px; border-radius: 34px; background: #fff; color: var(--ink); box-shadow: var(--golge); transition: transform .5s cubic-bezier(.5, 0, .2, 1), opacity .28s .12s; }
+.kagit .tuval { position: relative; border-radius: 22px; background: #FFE3EC; overflow: hidden; aspect-ratio: 1; }
+.kagit canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.ipucu { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 25px; line-height: 1.15; letter-spacing: -.03em; color: #A03A63; pointer-events: none; transition: opacity .2s; }
+.basladi canvas, .uyandi canvas { touch-action: none; }
+.basladi .ipucu { opacity: 0; }
+.kalemler { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.kalemler div { display: flex; }
+.renk { width: 44px; height: 44px; display: grid; place-items: center; } .renk::before { content: ""; width: 27px; height: 27px; border-radius: 50%; background: var(--c); transition: box-shadow .15s; }
+.renk[aria-pressed=true]::before { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--c); }
+.duz { min-height: 44px; padding: 0 10px; font-weight: 600; font-size: 16px; color: var(--soluk); }
+.gonder { width: 100%; min-height: 56px; margin-top: 8px; border-radius: 20px; background: var(--pembe); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.gonder:active { transform: scale(.98); }
+.can-ekran { position: absolute; inset: 0; overflow: hidden; overflow: clip; opacity: 0; visibility: hidden; transition: opacity .25s .2s, visibility 0s .5s; border-radius: 34px 34px 0 0; }
+.telefon { position: absolute; left: 50%; top: 4px; bottom: 66px; width: 296px; margin-left: -148px; padding: 10px 10px 0; border-radius: 48px 48px 0 0; background: #17101F; box-shadow: 0 0 0 2px #4B3A5C; }
+.ekran { position: relative; height: 100%; border-radius: 38px 38px 0 0; overflow: hidden; background: linear-gradient(165deg, #D93A78, #EE6A9A 55%, #FF9DB5); padding: 12px 16px; }
+.saat { color: #fff; text-shadow: 0 1px 5px rgba(90, 10, 50, .55); display: flex; justify-content: space-between; padding: 0 10px 9px; font-size: 14px; font-weight: 700; }
+.wid { position: relative; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: #FFE3EC; }
+.wid img { width: 100%; height: 100%; }
+.wid span { position: absolute; left: 10px; top: 10px; padding: 3px 10px 4px; border-radius: 99px; background: rgba(20, 16, 30, .68); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.can-ekran .can { position: absolute; left: 50%; bottom: 66px; width: 226px; margin-left: -66px; overflow: hidden; }
+.can-ekran .balon { left: 27%; bottom: 186px; font-size: 19px; }
+.sonra { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding-top: 10px; } .sonra .gonder { margin: 0; display: grid; place-items: center; text-decoration: none; background: #fff; color: var(--ink); font-size: 18px; } .sonra button.gonder { flex: 0 0 38%; background: rgba(255, 255, 255, .16); color: #fff; }.can-ekran .balon::after { left: 82%; }
+.gitti .kagit { transform: translateY(8px) scale(.56); opacity: 0; visibility: hidden; transition: transform .5s cubic-bezier(.5, 0, .2, 1), opacity .28s .12s, visibility 0s .5s; }
+.gitti .can-ekran { opacity: 1; visibility: visible; transition: opacity .25s .2s; }
+.gitti .wid { animation: dus .5s .3s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+@keyframes dus { from { transform: scale(.7); opacity: 0; } }
+
+/* harita */
+.harita { position: relative; border-radius: 34px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: var(--golge); }
+.harita .alt { position: relative; aspect-ratio: 1 / .92; background: url(img/s/harita.webp) center 60% / cover; }
+.igne { position: absolute; width: 56px; height: 62px; margin: -56px 0 0 -28px; }
+.igne svg { width: 40px; height: 50px; margin: 6px auto 0; filter: drop-shadow(0 4px 5px rgba(20, 40, 80, .35)); transform-origin: 50% 96%; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); }
+.igne[aria-pressed=true] svg { transform: scale(1.42); }
+.harita i { position: absolute; font-style: normal; font-size: 15px; font-weight: 500; color: #60646C; }
+.atif { position: absolute; right: 10px; bottom: 6px; font-size: 11px; color: #6A7280; }
+.ani { padding: 20px 22px 24px; min-height: 212px; }
+.ani .yer { font-size: 16px; color: var(--soluk); }
+.ani h3 { margin: 3px 0 5px; font-size: 27px; }
+.ani .ek { display: flex; align-items: center; gap: 11px; margin-top: 14px; padding: 9px 14px 10px 9px; border-radius: 17px; background: #E6F2FA; font-size: 17px; line-height: 1.3; }
+.ek b { display: block; font-size: 14.5px; color: var(--okyanus); }
+.yuz { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #CFE8F7; }
+
+/* soru */
+.soru { width: 100%; max-width: 480px; margin: 0 auto; }
+.soru .kart { border-radius: 28px; padding: 22px 24px 24px; }
+.soru .ana { background: #fff; color: var(--ink); box-shadow: var(--golge); }
+.soru .ana p { font-weight: 600; font-size: 16px; color: var(--okyanus); }
+.soru .ana h3 { margin: 6px 0 18px; font-size: 28px; line-height: 1.08; }
+.secenek { display: grid; gap: 9px; }
+.secenek button { min-height: 52px; padding: 10px 18px; border-radius: 17px; background: #EAF4FB; text-align: left; font-weight: 600; font-size: 18px; transition: background .15s, opacity .2s; }
+.secenek button:hover { background: #D6EAF7; }
+.secenek button[aria-pressed=true] { background: var(--okyanus); color: #fff; }
+.cevap { display: flex; gap: 14px; align-items: center; margin-top: 12px; background: rgba(255, 255, 255, .13); min-height: 116px; font-size: 19px; line-height: 1.35; }
+.cevap .yuz { width: 62px; height: 62px; }
+.cevap b { display: block; font-size: 16px; color: #BFE0F5; font-weight: 600; }
+.acildi .cevap { background: #BFE0F5; color: var(--ink); animation: dus .45s cubic-bezier(.3, 1.6, .5, 1); } .acildi .cevap b { color: #13507A; }
+
+/* mektup: şafak */
+.safak { position: relative; overflow: hidden; background: linear-gradient(#1D2C6B, #4A5CA6 30%, #A98BC0 58%, #FFC0AE 77%); padding: clamp(70px, 10vw, 130px) 0 0; text-align: center; }
+.safak p.alt-yazi { max-width: 31em; margin: 20px auto 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 500; }
+.sayim { display: inline-flex; margin-top: 30px; padding: 16px 8px 18px; border-radius: 26px; background: #fff; color: var(--pembe); box-shadow: 0 16px 44px rgba(50, 24, 90, .3); }
+.sayim div { min-width: clamp(88px, 24vw, 124px); } .sayim div + div { border-left: 1.5px solid #F3D3DF; }
+.sayim b { display: block; font-size: clamp(42px, 11vw, 62px); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.sayim span { font-size: 15.5px; font-weight: 600; color: var(--soluk); }
+.su { position: relative; height: clamp(300px, 34vw, 430px); margin-top: 64px; }
+.su .d { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); height: 74%; transform: translateX(-50%); max-width: none; }
+.su .kl { position: absolute; right: calc(50% + clamp(70px, 17vw, 270px)); bottom: 62%; width: clamp(84px, 12vw, 138px); }
+.su .ky { position: absolute; left: 50%; bottom: 13%; width: clamp(230px, 28vw, 350px); margin-left: clamp(-100px, -8vw, -60px); animation: salla 6s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes salla { from { transform: translate(-10px, 2px) rotate(-2.4deg); } to { transform: translate(12px, -4px) rotate(2.4deg); } }
+
+/* ── gündüz ── */
+.gunduz { position: relative; margin-top: -34px; border-radius: 34px 34px 0 0; background: #F1F8FD; color: var(--ink); }
+.gunduz .bolum { padding: clamp(66px, 9vw, 120px) 0 0; }
+.gunduz .yazi p, .kisa { color: var(--soluk); }
+.ekranlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 38px; }
+.ekranlar img { width: 100%; border-radius: 28px; box-shadow: 0 0 0 7px #17131F, 0 18px 40px rgba(20, 50, 90, .2); }
+.ekranlar figure { padding: 7px; } .ekranlar figcaption { margin-top: 20px; text-align: center; font-weight: 600; font-size: 17px; }
+.ikinci { margin-top: clamp(66px, 9vw, 120px); max-width: 15em; }
+.karolar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 38px; }
+.karo { position: relative; display: flex; flex-direction: column; min-height: 236px; padding: 20px 22px 22px; border-radius: 30px; background: #fff; overflow: hidden; }
+.karo.genis { grid-column: span 2; }
+.karo h3 { margin-top: auto; padding-top: 14px; font-size: 22px; line-height: 1.1; letter-spacing: -.03em; }
+.karo p { margin-top: 6px; font-size: 16.5px; line-height: 1.4; color: var(--soluk); }
+.karo .buyuk { font-size: 62px; font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.k-yesil { background: #D9F0E3; } .k-yesil .buyuk { color: #17694A; } .k-yesil p { color: #3D6353; }
+.k-mavi { background: #DDE4FF; } .k-mavi .buyuk { color: #3450C8; } .k-mavi p { color: #4A5482; }
+.k-pembe { background: #FFE0EA; } .k-pembe .buyuk { color: var(--pembe); } .k-pembe p { color: #7C4A5E; }
+.k-sari { background: #FFEBC2; } .k-sari p { color: #6B5527; }
+.cark { position: relative; flex: none; width: 176px; height: 176px; border-radius: 50%; } .cark::after { content: ""; position: absolute; left: 50%; top: -5px; margin-left: -11px; border: 11px solid transparent; border-top: 18px solid var(--ink); border-bottom: 0; } .cark text { font: 700 7px "Instrument Sans", sans-serif; fill: #fff; } .cark svg { transition: transform 2.6s cubic-bezier(.12, .7, .12, 1); }
+.carkS { display: flex; align-items: center; gap: 18px; } .carkS output { font-size: 23px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.hafta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .hafta i { display: grid; place-items: center; height: 46px; border-radius: 13px; background: #EDEBF5; font-style: normal; font-weight: 600; font-size: 16px; color: #625D80; } .hafta .bos { background: #BFE5CF; color: #17543B; }
+
+.kartlar { display: flex; gap: 10px; justify-content: center; margin: 0 -90px; } .kartlar > span { flex: 0 0 150px; height: 108px; padding: 15px 17px; border-radius: 20px; background: var(--r); font-weight: 700; font-size: 18px; line-height: 1.1; letter-spacing: -.02em; color: #625D80; } .kartlar .es { display: flex; flex-direction: column; justify-content: space-between; background: #FFD9CF; color: #7D2413; } .kartlar .es b { display: flex; align-items: center; gap: 6px; align-self: flex-start; padding: 5px 11px 6px; border-radius: 99px; background: #C2371B; color: #fff; font-size: 14.5px; }
+
+.dene { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 50px; align-items: end; padding: clamp(28px, 5vw, 56px) clamp(24px, 5vw, 60px) 0; border-radius: 40px; background: #BFE0F5; overflow: hidden; }
+.dene > div { padding-bottom: clamp(28px, 5vw, 56px); }
+.dene p { margin-top: 16px; max-width: 32em; font-size: 19px; color: #24476A; }
+.tek { display: inline-block; margin-top: 22px; padding: 15px 26px 16px; border-radius: 18px; background: var(--okyanus); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.dene svg { width: clamp(220px, 27vw, 330px); overflow: visible; }
+
+.sss { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 30px 70px; align-items: start; }
+.sss p { color: var(--soluk); } .sss > div > p { margin-top: 16px; max-width: 22em; }
+.sss a { color: var(--okyanus); font-weight: 600; text-underline-offset: 3px; }
+details { border-top: 1.5px solid #D3E3EF; } details:last-child { border-bottom: 1.5px solid #D3E3EF; }
+summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; list-style: none; cursor: pointer; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; font-size: 27px; line-height: 1; font-weight: 500; color: var(--okyanus); transition: transform .2s; } details[open] summary::after { transform: rotate(45deg); }
+details p { padding: 0 34px 22px 0; }
+
+.son { position: relative; margin-top: clamp(80px, 10vw, 140px); padding-top: 40px; text-align: center; overflow: hidden; background: linear-gradient(#F1F8FD, #A9DDF5 55%, #D8F1FC 70%); }
+.son .ic { position: relative; z-index: 3; }
+.son .magaza a, .yapis a { background: var(--okyanus); color: #fff; } .son .magaza small, .yapis small { color: #CBE6F6; } .son .magaza.sec a.iki { background: #fff; color: var(--ink); }
+.qr { display: none; margin: 26px auto 0; align-items: center; justify-content: center; gap: 16px; text-align: left; font-size: 17px; font-weight: 600; line-height: 1.35; } .qr img { width: 104px; height: 104px; padding: 9px; border-radius: 16px; background: #fff; }
+.manzara { position: relative; height: clamp(330px, 36vw, 640px); margin-top: 26px; }
+.manzara img { position: absolute; left: 50%; transform: translateX(-50%); max-width: none; }
+.manzara .u { bottom: 56%; width: max(100%, 1300px); } .manzara .d { bottom: 0; width: max(100%, 1300px); height: 56.4%; } .manzara .p { bottom: 0; width: clamp(1360px, 151vw, 2600px); }
+footer { position: relative; z-index: 4; background: #0F3350; color: #C9DFEE; font-size: 16px; }
+footer .ic { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 40px; padding-top: 30px; padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
+footer .kim { display: flex; align-items: center; gap: 14px; } footer .kim svg { width: 60px; height: 33px; flex: none; } footer b { display: block; color: #fff; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } footer nav a { padding: 8px 0; text-underline-offset: 4px; }
+.fa { --fur: #C8552B; --fur2: #B04820; --tail: #B54A22; --tail2: #9E3F1C; --sock: #3A2A22; --ear: #FBE9D6;
         --mask: #FFFBF4; --eye: #1E1A16; --nose: #1E1A16; --glint: #FFFDF8; --lid: #1E1A16; }
   .fb { --fur: #3A2F29; --fur2: #2F2621; --tail: #2F2621; --tail2: #261E1A; --sock: #221A16; --ear: #9C8B7E;
         --mask: #FFFBF4; --eye: #D9952E; --nose: #1A1411; --glint: #FFF6E0; --lid: #D8C6B2; }
-  @media (prefers-color-scheme: dark) {
-    .fb { --fur: #EDE5D9; --fur2: #DED3C4; --tail: #DCCFBE; --tail2: #CDBFAC; --sock: #B9A894; --ear: #C9B9A6;
-          --mask: #FFFFFF; --eye: #2A211C; --nose: #2A211C; --glint: #FFFFFF; --lid: #2A211C; }
-  }
 
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--body); font: 17px/1.6 var(--sans); }
-  a { color: inherit; }
-  ::selection { background: var(--fox); color: #fff; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--fox); outline-offset: 3px; border-radius: 4px; }
-
-  /* Üst şerit */
-  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; }
-  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand svg { width: 62px; height: 34px; }
-  .brand span { font: 600 19px/1 var(--serif); letter-spacing: -0.01em; }
-  .top nav { display: flex; gap: 24px; font-size: 15px; }
-  .top nav a { text-decoration: none; color: var(--muted); }
-  .top nav a:hover { color: var(--ink); }
-
-  /* Giriş */
-  .hero { padding: 40px 0 88px; border-bottom: 1px solid var(--line); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-  .eyebrow { font-size: 14px; letter-spacing: .04em; color: var(--muted); margin: 0 0 26px; }
-  .eyebrow b { color: var(--fox-text); font-weight: 500; }
-  h1 { font: 400 clamp(42px, 7vw, 88px)/1.02 var(--serif); letter-spacing: -0.025em; color: var(--ink); margin: 0;
-       font-variation-settings: "opsz" 144, "SOFT" 50; }
-  h1 em { font-style: italic; color: var(--fox-text); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
-  .lead { max-width: 30em; margin: 32px 0 0; font-size: 19px; }
-  .hero-link { display: inline-flex; gap: 8px; align-items: baseline; margin-top: 28px; font-size: 16px; color: var(--ink);
-               text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
-  .hero-link:hover { border-color: var(--fox); }
-  .hero-link span { color: var(--fox-text); transition: transform .25s ease; }
-  .hero-link:hover span { transform: translateX(3px); }
-  .duo { width: 100%; max-width: 440px; height: auto; justify-self: end; display: block; }
-  .duo .moon { fill: var(--moon); } .duo .ground { fill: var(--ground); } .star { fill: var(--star); }
-  .twinkle { animation: twinkle 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .twinkle.t2 { animation-delay: -1.7s; } .twinkle.t3 { animation-delay: -3.3s; }
-  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-
-  /* Bölüm başlıkları */
-  .section { padding: 96px 0; border-bottom: 1px solid var(--line); }
-  .label { display: flex; gap: 14px; align-items: baseline; font-size: 14px; color: var(--muted); margin: 0 0 40px; }
-  .label .n { font: italic 400 15px/1 var(--serif); color: var(--fox-text); }
-  h2 { font: 400 clamp(34px, 4.6vw, 52px)/1.05 var(--serif); letter-spacing: -0.02em; color: var(--ink); margin: 0; }
-  h3 { font: 400 clamp(26px, 3.2vw, 36px)/1.12 var(--serif); letter-spacing: -0.015em; color: var(--ink); margin: 0 0 18px; }
-
-  /* CoupleCup */
-  .app-head { display: flex; gap: 22px; align-items: center; }
-  .app-head > div { min-width: 0; }
-  .app-head .icon { width: 76px; height: 76px; border-radius: 19px; flex: none; box-shadow: var(--shadow); }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-top: 6px; }
-  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ocean); }
-  .app-intro { font-size: 20px; line-height: 1.55; max-width: 32em; margin: 32px 0 0; }
-
-  /* Telefon sahnesi: telefonlar zeminin altından yükselir */
-  .stage { position: relative; height: 560px; margin: 56px 0 0; overflow: hidden; border-radius: 28px; background: var(--stage); }
-  .phone { position: absolute; left: 50%; width: 270px; padding: 9px; border-radius: 44px; background: var(--bezel);
-           box-shadow: 0 30px 60px -20px rgba(16, 40, 60, .45), inset 0 0 0 1.5px rgba(255, 255, 255, .08); }
-  .phone { container-type: inline-size; }
-  .scr { background: var(--screen); border-radius: 35px; overflow: hidden; }
-  .scr picture { display: block; }
-  .scr img { display: block; width: 100%; height: auto; }
-  /* durum çubuğu: tarayıcıdan alınan ekranlarda yok, gerçek telefondaki gibi üstte durur */
-  .sb { position: relative; display: flex; justify-content: space-between; align-items: center; height: 11cqw; padding: 1.6cqw 8cqw 0 9cqw;
-        font: 600 4.6cqw/1 var(--sans); color: var(--screen-ink); letter-spacing: .01em; }
-  .sb svg { width: 19cqw; height: 5cqw; fill: var(--screen-ink); stroke: var(--screen-ink); }
-  .sb .cam { position: absolute; left: 50%; top: 3.4cqw; width: 4.4cqw; height: 4.4cqw; margin-left: -2.2cqw; border-radius: 50%; background: #0B0A0A; }
-  .phone.c { z-index: 2; bottom: -100px; transform: translateX(-50%); }
-  .phone.l { bottom: -175px; transform: translateX(-50%) translateX(-250px) rotate(-6deg); }
-  .phone.r { bottom: -175px; transform: translateX(-50%) translateX(250px) rotate(6deg); }
-  .spark { position: absolute; fill: var(--spark); }
-  .spark.s1 { width: 34px; top: 44px; left: 9%; } .spark.s2 { width: 18px; top: 112px; left: 15%; } .spark.s3 { width: 26px; top: 64px; right: 11%; }
-  .stage-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
-
-  /* Özellikler: uygulamanın kendi simgeleriyle */
-  .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin: 72px 0 0; padding: 0; list-style: none; }
-  .features li { border-top: 1px solid var(--line); padding-top: 20px; }
-  .features svg { width: 26px; height: 26px; stroke: var(--ocean-deep); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .features svg .solid { fill: var(--ocean-deep); stroke: none; }
-  .features h4 { font: 400 21px/1.25 var(--serif); color: var(--ink); margin: 14px 0 6px; }
-  .features p { margin: 0; font-size: 15px; line-height: 1.55; }
-
-  /* Sunucudaki iki kural */
-  .rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; margin-top: 104px; }
-  .rules p { margin: 0 0 14px; max-width: 30em; }
-  .rules .fine { color: var(--muted); font-size: 15px; }
-  .scene { display: flex; flex-direction: column; max-width: 500px; width: 100%; justify-self: end; }
-  .note { position: relative; width: min(340px, 90%); background: var(--card); border-radius: 18px; padding: 20px 22px 18px;
-          box-shadow: var(--shadow); border: 1px solid var(--line); transition: transform .4s ease; }
-  .note.q { align-self: flex-start; transform: rotate(-2deg); }
-  .note.l { align-self: flex-end; margin-top: 6px; transform: rotate(1.6deg); }
-  .scene:hover .note.q { transform: rotate(-1deg) translateY(-3px); }
-  .scene:hover .note.l { transform: rotate(.6deg) translateY(3px); }
-  .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ocean-deep); font-weight: 600; margin: 0 0 10px; }
-  .qtext { font: 400 22px/1.25 var(--serif); color: var(--ink); margin: 0 0 14px; }
-  .row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); padding: 8px 0; border-top: 1px dashed var(--line); }
-  .av { width: 26px; height: 26px; border-radius: 50%; background: var(--avatar); color: var(--avatar-text); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
-  .blur { flex: 1; height: 9px; border-radius: 5px; background: var(--line); filter: blur(1.5px); }
-  .row .who { color: var(--body); }
-  .seal { width: 50px; height: 50px; border-radius: 50%; background: var(--fox); display: grid; place-items: center; float: right;
-          margin: -4px -4px 8px 12px; box-shadow: inset 0 0 0 4px rgba(255,255,255,.18), 0 3px 8px -2px rgba(0,0,0,.3); }
-  .seal svg { width: 22px; height: 22px; }
-  .ltitle { font: italic 400 20px/1.25 var(--serif); color: var(--ink); margin: 0 0 6px; }
-  .lmeta { font-size: 14px; color: var(--muted); margin: 0; }
-  .lines { clear: both; padding-top: 14px; display: grid; gap: 9px; }
-  .lines i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
-  .lines i:nth-child(2) { width: 88%; } .lines i:nth-child(3) { width: 64%; }
-  /* elle düşülmüş notlar: kartın altında, ok yukarıdaki satırı gösterir */
-  .hand { display: flex; align-items: flex-end; gap: 6px; margin: 4px 0 0; font: italic 400 17px/1.2 var(--serif); color: var(--fox-text); }
-  .hand svg { width: 46px; height: 34px; flex: none; fill: none; stroke: var(--fox-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .hand.h1 { align-self: flex-start; margin-left: clamp(120px, 44%, 210px); }
-  .hand.h2 { align-self: flex-end; margin-right: clamp(12px, 8%, 48px); }
-
-  /* İndirme kartı */
-  .store { margin-top: 96px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center;
-          background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px 32px; }
-  .store .ic { width: 54px; height: 54px; border-radius: 16px; background: var(--paper); display: grid; place-items: center; border: 1px solid var(--line); }
-  .store .ic svg { width: 30px; height: 30px; fill: none; stroke: var(--fox-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .store h3 { font-size: 26px; margin: 0 0 6px; }
-  .store p { margin: 0; font-size: 16px; max-width: 36em; }
-  .store .btns { display: flex; flex-direction: column; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--btn); color: var(--btn-text); text-decoration: none; font-weight: 600;
-         font-size: 16px; padding: 14px 22px; border-radius: 999px; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease; }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -10px var(--btn); }
-
-  /* SSS */
-  .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 64px; align-items: start; }
-  .faq-side { position: sticky; top: 32px; }
-  .faq-side p:not(.label) { margin: 18px 0 0; color: var(--muted); font-size: 16px; max-width: 22em; }
-  .faq-side a { color: var(--fox-text); text-underline-offset: 3px; }
-  details { border-top: 1px solid var(--line); }
-  details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: baseline;
-            padding: 20px 0; font: 400 21px/1.3 var(--serif); color: var(--ink); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font: 300 26px/1 var(--sans); color: var(--fox-text); transition: transform .25s ease; flex: none; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { margin: -4px 0 22px; max-width: 38em; font-size: 16px; }
-  details a { color: var(--fox-text); text-underline-offset: 3px; }
-
-  /* İlkeler */
-  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin: 0; padding: 0; list-style: none; }
-  .principles h4 { font: 400 26px/1.2 var(--serif); color: var(--ink); margin: 0 0 12px; }
-  .principles h4 small { display: block; font: italic 400 15px/1 var(--serif); color: var(--fox-text); margin-bottom: 18px; }
-  .principles p { margin: 0; font-size: 16px; }
-
-  /* İletişim */
-  .contact { padding: 112px 0 104px; }
-  .contact p { margin: 0 0 18px; color: var(--muted); }
-  .mail { font: 400 clamp(26px, 5.6vw, 64px)/1.1 var(--serif); letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
-          background: linear-gradient(var(--fox), var(--fox)) 0 100% / 0 2px no-repeat; transition: background-size .35s ease; overflow-wrap: anywhere; }
-  .mail:hover, .mail:focus-visible { background-size: 100% 2px; }
-
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; align-items: center; }
-  footer .who { display: inline-flex; gap: 12px; align-items: center; }
-  footer .who svg { width: 40px; height: 22px; flex: none; }
-  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
-  footer a { text-underline-offset: 3px; }
-
-  @media (max-width: 960px) {
-    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 860px) {
-    .hero .wrap { grid-template-columns: 1fr; gap: 8px; }
-    .duo { order: -1; justify-self: center; max-width: 320px; }
-    .rules { grid-template-columns: 1fr; gap: 40px; }
-    .scene { justify-self: start; }
-    .store { grid-template-columns: 1fr; gap: 18px; }
-    .faq-grid { grid-template-columns: 1fr; gap: 28px; }
-    .faq-side { position: static; }
-    .principles { grid-template-columns: 1fr; gap: 40px; }
-    .stage { height: 500px; }
-    .phone { width: 230px; border-radius: 38px; padding: 8px; }
-    .scr { border-radius: 30px; }
-    .phone.c { bottom: -110px; }
-    .phone.l { bottom: -170px; transform: translateX(-50%) translateX(-190px) rotate(-6deg); }
-    .phone.r { bottom: -170px; transform: translateX(-50%) translateX(190px) rotate(6deg); }
-  }
-  @media (max-width: 560px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 16px; }
-    .top { padding-top: 18px; padding-bottom: 18px; }
-    .brand svg { width: 52px; height: 29px; }
-    .brand span { font-size: 17px; }
-    .top nav { gap: 16px; }
-    .top nav .hide-s { display: none; }
-    .hero { padding: 8px 0 64px; }
-    .duo { max-width: 270px; }
-    .lead { font-size: 17px; margin-top: 24px; }
-    .section { padding: 64px 0; }
-    .app-intro { font-size: 18px; }
-    .app-head { gap: 16px; }
-    .app-head .icon { width: 64px; height: 64px; border-radius: 16px; }
-    .status { font-size: 13px; }
-    .btn { justify-content: center; }
-    .stage { height: 420px; margin-top: 40px; border-radius: 22px; }
-    .phone { width: 190px; border-radius: 32px; padding: 7px; }
-    .scr { border-radius: 25px; }
-    .phone.c { bottom: -80px; }
-    .phone.l { bottom: -150px; transform: translateX(-50%) translateX(-118px) rotate(-8deg); }
-    .phone.r { bottom: -150px; transform: translateX(-50%) translateX(118px) rotate(8deg); }
-    .spark.s2 { display: none; }
-    .features { grid-template-columns: 1fr; gap: 0; margin-top: 48px; }
-    .features li { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; padding: 18px 0; }
-    .features li:last-child { border-bottom: 1px solid var(--line); }
-    .features svg { grid-row: span 2; margin-top: 2px; }
-    .features h4 { margin: 0 0 4px; font-size: 20px; }
-    .rules { margin-top: 72px; }
-    .note { width: 92%; }
-    .hand { font-size: 16px; }
-    .store { margin-top: 72px; padding: 24px 22px; }
-    .contact { padding: 72px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+.yapis { display: none; }
+@media (min-width: 861px) { .qr { display: flex; } }
+@media (max-width: 860px) {
+  .iki-yan, .ters .iki-yan { grid-template-columns: minmax(0, 1fr); } .ters .yazi { order: 0; }
+  .harita, .oyun, .soru { max-width: 480px; width: 100%; margin: 0 auto; }
+  .karolar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ekranlar { display: flex; gap: 14px; margin-left: -22px; margin-right: -22px; padding: 0 22px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 22px; scrollbar-width: none; } .ekranlar::-webkit-scrollbar { display: none; } .ekranlar figure { flex: 0 0 min(70%, 300px); scroll-snap-align: start; }
+  .sss { grid-template-columns: minmax(0, 1fr); }
+  .yapis { position: fixed; z-index: 20; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); display: block; transform: translateY(160%); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+  .yapis.var { transform: none; visibility: visible; transition: transform .3s; }
+  .yapis a { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 12px 12px; border-radius: 22px; text-decoration: none; font-size: 18px; font-weight: 700; letter-spacing: -.02em; box-shadow: 0 12px 34px rgba(4, 16, 40, .45); }
+  .yapis span { display: flex; align-items: center; gap: 11px; } .yapis img { width: 40px; height: 40px; border-radius: 10px; }
+  footer .ic { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; } .ic { padding: 0 18px; }
+  .ust nav a:not(:last-child) { display: none; }
+  .soz { padding-left: 18px; padding-right: 18px; }
+  .giris .magaza a { min-width: 0; flex: 1 1 0; padding: 9px 8px 11px; font-size: 16.5px; white-space: nowrap; }
+  .giris .magaza.sec { flex-direction: column; align-items: center; gap: 8px; } .giris .magaza.sec a { flex: none; min-width: 256px; font-size: 19px; } .giris .magaza.sec a.iki { min-width: 0; min-height: 44px; padding: 10px 20px; font-size: 16px; }
+  .ekranlar { margin-left: -18px; margin-right: -18px; padding: 0 18px 6px; scroll-padding: 18px; }
+  .bolum { padding: 68px 0; } .gunduz .bolum { padding-top: 60px; } .oyun { height: 548px; } .giris .balon { font-size: 16px; padding: 7px 13px 9px; border-radius: 16px; }
+  .dene { grid-template-columns: minmax(0, 1fr); } .dene > div { padding-bottom: 8px; } .dene svg { margin: 0 auto; }
+  .karolar { gap: 10px; } .karo { padding: 17px 17px 19px; min-height: 214px; border-radius: 26px; } .karo .buyuk { font-size: 48px; } .karo #krono { font-size: 39px; } .karo h3 { font-size: 20px; } .karo p { font-size: 16px; }
+}
+@media (max-width: 350px) { .cark { width: 138px; height: 138px; } .carkS { gap: 12px; } .carkS output { font-size: 19px; } .giris { min-height: 700px; } .giris .balon { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
+<noscript><style>.oyun, .sayim, #kala, .carkS, .cevap, .secenek { display: none !important; }</style></noscript>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <!-- tilki başı (önden): kulaklar, yanak püskülleri, maske; gözler açık ya da kapalı (--open / --closed) -->
-    <symbol id="head" viewBox="0 0 100 100" overflow="visible">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="head" viewBox="0 0 100 100" overflow="visible">
       <path fill="var(--fur)" d="M50 93 C46 92 41 86 37 81 C31 76 24 72 17 67 L23 63 C17 61 12 57 8 52 C14 51 18 49 20 45 C17 40 15 34 14 26 C13 18 14 10 17 3 C24 8 32 15 39 22 C43 21 47 20.5 50 20.5 C53 20.5 57 21 61 22 C68 15 76 8 83 3 C86 10 87 18 86 26 C85 34 83 40 80 45 C82 49 86 51 92 52 C88 57 83 61 77 63 L83 67 C76 72 69 76 63 81 C59 86 54 92 50 93 Z"/>
       <path fill="var(--fur2)" d="M39 22 C43 21 47 20.5 50 20.5 C53 20.5 57 21 61 22 C57 28 53 34 50 42 C47 34 43 28 39 22 Z"/>
       <path fill="var(--ear)" d="M19.5 10 C24.5 15 30 20 34.5 24.5 C29 27 25 30 22 34 C19.5 27 18.5 18 19.5 10 Z"/>
@@ -311,280 +274,154 @@
       </g>
       <path fill="var(--nose)" d="M45.2 86.6 C48 85.4 52 85.4 54.8 86.6 C54.2 89.6 52.3 92 50 93 C47.7 92 45.8 89.6 45.2 86.6 Z"/>
     </symbol>
-    <!-- oturan tilki: gövde, göğüs, çoraplı ön bacaklar, partnerine yatık baş -->
-    <symbol id="fox" viewBox="0 0 120 210" overflow="visible">
-      <path fill="var(--fur)" d="M28 70 C22 92 18 108 17 124 C16 140 7 152 7 170 C7 189 25 199 50 199 C75 199 93 189 93 170 C93 152 84 140 83 124 C82 108 78 92 72 70 Z"/>
-      <path fill="var(--mask)" d="M50 84 C40 90 35 108 36.5 126 C37.5 137 43 143 50 147 C57 143 62.5 137 63.5 126 C65 108 60 90 50 84 Z"/>
-      <rect x="37" y="134" width="10" height="60" rx="5" fill="var(--fur2)"/>
-      <rect x="53" y="134" width="10" height="60" rx="5" fill="var(--fur2)"/>
-      <path fill="var(--sock)" d="M37 173 C39.5 170.5 44.5 170.5 47 173 L47 189 A5 5 0 0 1 37 189 Z"/>
-      <path fill="var(--sock)" d="M53 173 C55.5 170.5 60.5 170.5 63 173 L63 189 A5 5 0 0 1 53 189 Z"/>
-      <g transform="rotate(10 50 80)"><use href="#head" width="100" height="100"/></g>
-    </symbol>
-    <!-- kuyruk: yerde, patilerin önünden ortaya kıvrılır; ucu beyaz -->
-    <clipPath id="tailclip"><path d="M16 168 C4 170 -6 178 -6 190 C-6 202 6 209 26 209 C48 210 68 207 83 201 C91 197 95 190 91 186 C87 182 80 184 74 187 C60 190 44 191 34 189 C24 187 18 182 16 175 C15.5 172 15.6 170 16 168 Z"/></clipPath>
-    <symbol id="tail" viewBox="0 0 120 210" overflow="visible">
-      <g clip-path="url(#tailclip)">
-        <rect x="-20" y="110" width="140" height="110" fill="var(--tail)"/>
-        <path fill="var(--tail2)" d="M-20 199 C0 210 40 211 80 205 L80 220 L-20 220 Z"/>
-        <ellipse cx="87" cy="194" rx="10.5" ry="9.5" fill="var(--mask)"/>
-      </g>
-    </symbol>
-    <!-- logo: iki baş, birbirine yaslanmış -->
-    <symbol id="foxes" viewBox="-2 -4 192 104">
+<symbol id="foxes" viewBox="-2 -4 192 104">
       <g class="fb" transform="translate(186 0) scale(-1 1) rotate(10 50 80)"><use href="#head" width="100" height="100"/></g>
       <g class="fa" transform="translate(4 0) rotate(10 50 80)"><use href="#head" width="100" height="100"/></g>
     </symbol>
-    <path id="star4" d="M7 0Q7 7 14 7Q7 7 7 14Q7 7 0 7Q7 7 7 0Z"/>
-  </defs>
-</svg>
+</defs></svg>
 
-<header class="wrap top">
-  <a class="brand" href="./" aria-label="Two Fox Labs ana sayfa">
-    <svg viewBox="-2 -4 192 104" aria-hidden="true"><use href="#foxes"/></svg>
-    <span>Two Fox Labs</span>
-  </a>
-  <nav aria-label="Sayfa içi">
-    <a href="#couplecup">CoupleCup</a>
-    <a href="#sss">SSS</a>
-    <a class="hide-s" href="#iletisim">İletişim</a>
-  </nav>
-</header>
+<section class="giris" id="bas">
+  <header class="ust">
+    <a class="marka" href="#bas"><img src="img/s/simge.webp" width="42" height="42" alt=""><span>CoupleCup<small>Çiftlerin anı defteri</small></span></a>
+    <nav aria-label="Sayfa içi"><a href="#ciz">Dene</a><a href="#ozellikler">Özellikler</a><a href="#sss">Sorular</a></nav>
+  </header>
+  <div class="soz">
+    <h1>İlk öpücüğünüz neredeydi?</h1>
+    <p>Yerini ve gününü birlikte yazın, anı haritanızda dursun. Çizdiğin resim onun ana ekranına düşsün. Reklam yok.</p>
+    <div class="magaza ">
+        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><small>iPhone için</small>App Store’dan indir</a>
+        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><small>Android için</small>Google Play’den indir</a>
+      </div>
+  </div>
+  <div class="sahne" aria-hidden="true">
+    <div class="gunes" style="--x:163;--y:2170;--w:880"></div>
+    <img src="img/s/ufuk.webp" alt="" style="--x:-1347;--y:1796;--w:3900" width="2340" height="388">
+    <img class="deniz" src="img/s/deniz.webp" alt="" style="--x:0;--y:2622;--w:0" width="1600" height="520">
+    <img class="vapur" src="img/s/vapur.webp" alt="" style="--x:1010;--y:1912;--w:330" width="536" height="252">
+    <img src="img/s/kaya-arka.webp" alt="" style="--x:-420;--y:2622;--w:2050" width="1271" height="200">
+    <svg class="cift" id="cift" viewBox="0 1850 1206 772" style="--x:0;--y:2622;--w:1206"></svg>
+    <img class="martiS" src="img/s/marti.webp" alt="" style="--x:350;--y:1990;--w:520" width="384" height="180">
+    <img src="img/s/kaya-on.webp" alt="" style="--x:-420;--y:2622;--w:2050" width="1271" height="243">
+    <span class="balon" id="b-ada" style="--x:262;--y:1962"></span><span class="balon" id="b-can" style="--x:955;--y:1946"></span>
+  </div>
+</section>
 
 <main>
-
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow"><b>Bağımsız stüdyo</b> · Gaziantep, Türkiye</p>
-      <h1>Birbirine yakın duranlar için <em>uygulamalar.</em></h1>
-      <p class="lead">Two Fox Labs küçük bir stüdyo. Az sayıda uygulama yapıyoruz ve her birini uzun süre elden geçiriyoruz. Reklam göstermiyoruz, kimsenin verisini satmıyoruz.</p>
-      <a class="hero-link" href="#couplecup">İlk uygulamamız: CoupleCup <span aria-hidden="true">→</span></a>
+<section class="bolum b-harita ters">
+  <div class="yildiz" aria-hidden="true"></div>
+  <div class="ic iki-yan">
+    <div class="yazi">
+      <h2>İğneye dokun, o gün ne olmuş oku</h2>
+      <p>İlk buluşmanız, ilk tatiliniz, ilk öpücüğünüz. Biriniz yazıyor, öbürü altına kendi notunu ekliyor. Yazdıkça haritanız doluyor.</p>
     </div>
-    <svg class="duo" viewBox="-30 -40 260 270" role="img" aria-label="Başlarını birbirine yaslamış, gözleri kapalı iki tilki; biri kızıl, biri koyu renkli. Kuyrukları önlerinde birbirine değiyor, üstlerinde üç yıldız var." style="--open:hidden;--closed:visible">
-      <circle class="moon" cx="96" cy="84" r="98"/>
-      <use class="star twinkle" href="#star4" transform="translate(179 -14) scale(1.57)"/>
-      <use class="star twinkle t2" href="#star4" transform="translate(203 20) scale(.72)"/>
-      <use class="star twinkle t3" href="#star4" transform="translate(158 -30) scale(.86)"/>
-      <ellipse class="ground" cx="95" cy="205" rx="118" ry="9"/>
-      <g class="fb" transform="translate(186 0) scale(-1 1)"><use href="#fox" width="120" height="210"/></g>
-      <g class="fa" transform="translate(4 0)"><use href="#fox" width="120" height="210"/></g>
-      <g class="fb" transform="translate(186 0) scale(-1 1)"><use href="#tail" width="120" height="210"/></g>
-      <g class="fa" transform="translate(4 0)"><use href="#tail" width="120" height="210"/></g>
-    </svg>
-  </div>
-</section>
-
-<section class="section" id="couplecup">
-  <div class="wrap">
-    <p class="label"><span class="n">01</span> Şu an üzerinde çalıştığımız</p>
-
-    <div class="app-head">
-      <svg class="icon" viewBox="0 0 108 108" role="img" aria-label="CoupleCup simgesi">
-        <defs><linearGradient id="cc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F9BD8"/><stop offset="1" stop-color="#1A6A9E"/></linearGradient></defs>
-        <rect width="108" height="108" fill="url(#cc)"/>
-        <g transform="translate(54 54) scale(1.15) translate(-54 -52)">
-          <g transform="translate(40 62) rotate(14) scale(-1 1)">
-            <path d="M13 -6.48h3.5a5.28 5.28 0 0 1 0 10.56H13" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="-13" y="-12" width="26" height="24" rx="9" fill="#FFFFFF"/>
-            <g transform="scale(-1 1)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="translate(0 1) scale(0.55) translate(-12 -12.2)" fill="#2F9BD8"/></g>
-          </g>
-          <g transform="translate(68 62) rotate(-14)">
-            <path d="M13 -6.48h3.5a5.28 5.28 0 0 1 0 10.56H13" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="-13" y="-12" width="26" height="24" rx="9" fill="#FFFFFF"/>
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="translate(0 1) scale(0.55) translate(-12 -12.2)" fill="#2F9BD8"/>
-          </g>
-          <g transform="translate(0 7)" fill="#E3F1FA">
-            <path d="M54 22Q54 29 61 29Q54 29 54 36Q54 29 47 29Q54 29 54 22Z"/>
-            <path d="M42 31Q42 35 46 35Q42 35 42 39Q42 35 38 35Q42 35 42 31Z"/>
-            <path d="M66 31Q66 35 70 35Q66 35 66 39Q66 35 62 35Q66 35 66 31Z"/>
-          </g>
-        </g>
-      </svg>
-      <div>
-        <h2>CoupleCup</h2>
-        <div class="status">iPhone’da ve Android’de yayında</div>
-      </div>
-    </div>
-
-    <p class="app-intro">İki kişilik ortak bir defter. Anılarınızı birlikte yazarsınız, birbirinize belirlediğiniz an açılan mektuplar bırakırsınız, her gün aynı soruya ayrı ayrı cevap verirsiniz.</p>
-
-    <figure class="stage">
-      <svg class="spark s1" viewBox="0 0 14 14" aria-hidden="true"><use href="#star4"/></svg>
-      <svg class="spark s2" viewBox="0 0 14 14" aria-hidden="true"><use href="#star4"/></svg>
-      <svg class="spark s3" viewBox="0 0 14 14" aria-hidden="true"><use href="#star4"/></svg>
-      <div class="phone l"><div class="scr"><div class="sb" aria-hidden="true"><span>09:41</span><i class="cam"></i><svg viewBox="0 0 54 14"><rect x="1" y="9" width="2.6" height="4" rx=".8"/><rect x="5.2" y="6.5" width="2.6" height="6.5" rx=".8"/><rect x="9.4" y="4" width="2.6" height="9" rx=".8"/><rect x="13.6" y="1.5" width="2.6" height="11.5" rx=".8"/><path d="M22 6.2a8 8 0 0 1 10.6 0M24.2 8.7a4.8 4.8 0 0 1 6.2 0" fill="none" stroke-width="1.6" stroke-linecap="round"/><circle cx="27.3" cy="11.3" r="1.3"/><rect x="37" y="2.5" width="14" height="9" rx="2.4" fill="none" stroke-width="1.2"/><rect x="38.8" y="4.3" width="9.6" height="5.4" rx="1.2"/><rect x="51.8" y="5.4" width="1.4" height="3.2" rx=".6"/></svg></div><picture><source srcset="img/letters-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/letters.webp" width="600" height="1200" loading="lazy" alt="Mektuplar ekranı: biri yolda, biri mühürlü iki mektup."></picture></div></div>
-      <div class="phone r"><div class="scr"><div class="sb" aria-hidden="true"><span>09:41</span><i class="cam"></i><svg viewBox="0 0 54 14"><rect x="1" y="9" width="2.6" height="4" rx=".8"/><rect x="5.2" y="6.5" width="2.6" height="6.5" rx=".8"/><rect x="9.4" y="4" width="2.6" height="9" rx=".8"/><rect x="13.6" y="1.5" width="2.6" height="11.5" rx=".8"/><path d="M22 6.2a8 8 0 0 1 10.6 0M24.2 8.7a4.8 4.8 0 0 1 6.2 0" fill="none" stroke-width="1.6" stroke-linecap="round"/><circle cx="27.3" cy="11.3" r="1.3"/><rect x="37" y="2.5" width="14" height="9" rx="2.4" fill="none" stroke-width="1.2"/><rect x="38.8" y="4.3" width="9.6" height="5.4" rx="1.2"/><rect x="51.8" y="5.4" width="1.4" height="3.2" rx=".6"/></svg></div><picture><source srcset="img/memories-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/memories.webp" width="600" height="1200" loading="lazy" alt="Anılar ekranı: aylara göre sıralanmış anılar."></picture></div></div>
-      <div class="phone c"><div class="scr"><div class="sb" aria-hidden="true"><span>09:41</span><i class="cam"></i><svg viewBox="0 0 54 14"><rect x="1" y="9" width="2.6" height="4" rx=".8"/><rect x="5.2" y="6.5" width="2.6" height="6.5" rx=".8"/><rect x="9.4" y="4" width="2.6" height="9" rx=".8"/><rect x="13.6" y="1.5" width="2.6" height="11.5" rx=".8"/><path d="M22 6.2a8 8 0 0 1 10.6 0M24.2 8.7a4.8 4.8 0 0 1 6.2 0" fill="none" stroke-width="1.6" stroke-linecap="round"/><circle cx="27.3" cy="11.3" r="1.3"/><rect x="37" y="2.5" width="14" height="9" rx="2.4" fill="none" stroke-width="1.2"/><rect x="38.8" y="4.3" width="9.6" height="5.4" rx="1.2"/><rect x="51.8" y="5.4" width="1.4" height="3.2" rx=".6"/></svg></div><picture><source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/home.webp" width="600" height="1200" alt="Ana sayfa: 612 gündür birlikte sayacı ve anılar, mektuplar, özel günler, planlar kartları."></picture></div></div>
-    </figure>
-    <p class="stage-note">Uygulamanın gerçek ekranları. İsimler ve içerik örnektir.</p>
-
-    <ul class="features">
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.4a3.5 3.5 0 0 1 6.9 1c0 2.4-3.4 2.6-3.4 5"/><path d="M12 19.4v.6"/></svg>
-        <h4>Günün sorusu</h4>
-        <p>Her gün yeni bir soru. Partnerinizin cevabı, siz kendi cevabınızı yazınca açılır.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7l8.4 6 8.4-6"/></svg>
-        <h4>Mühürlü mektuplar</h4>
-        <p>Yazıp mühürlersiniz; seçtiğiniz anda ya da özel bir günde açılır.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14.5" height="17" rx="2.5"/><path d="M5 8h-1.5M5 12h-1.5M5 16h-1.5"/><path d="M12.2 15.6s-2.8-1.8-2.8-3.6a1.6 1.6 0 0 1 2.8-1 1.6 1.6 0 0 1 2.8 1c0 1.8-2.8 3.6-2.8 3.6z"/></svg>
-        <h4>Anılar</h4>
-        <p>İkinizin birlikte yazdığı bir anı defteri. İsterseniz haritada.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 18s-2.7-1.8-2.7-3.5a1.55 1.55 0 0 1 2.7-1 1.55 1.55 0 0 1 2.7 1c0 1.7-2.7 3.5-2.7 3.5z"/></svg>
-        <h4>Özel günler</h4>
-        <p>Yıldönümleri ve doğum günleri; vaktinde hatırlatır.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9a6 6 0 0 1 6 6c0 4.1-6 8.6-6 8.6S6 13 6 8.9a6 6 0 0 1 6-6z"/><path class="solid" d="M12 12.2s-2.4-1.6-2.4-3.1a1.35 1.35 0 0 1 2.4-.85 1.35 1.35 0 0 1 2.4.85c0 1.5-2.4 3.1-2.4 3.1z"/><path d="M7.5 19.4a4.5 1.9 0 1 0 9 0 4.5 1.9 0 1 0-9 0" stroke-dasharray="3.4 3"/></svg>
-        <h4>Buluşmalar</h4>
-        <p>Bir sonraki buluşmayı birlikte planlayın, geri sayımı izleyin.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h7"/><path d="M3.5 6.2l1.4 1.4 2.3-2.6M3.5 11.7l1.4 1.4 2.3-2.6"/></svg>
-        <h4>Planlar ve çark</h4>
-        <p>Birlikte yapılacaklar listeleri. Karar veremediğiniz akşamlarda çark seçsin.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.8-7.5-9.8A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 3.3c0 5-7.5 9.8-7.5 9.8z"/></svg>
-        <h4>Fikirler</h4>
-        <p>Film, yer, yemek… İkiniz de beğenince eşleşir.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.8" r="7.8"/><path d="M12 13.8V9.6M9.6 2.6h4.8M12 2.6V6"/></svg>
-        <h4>Kronometre</h4>
-        <p>Birlikte geçirdiğiniz zamanı sayar.</p>
-      </li>
-    </ul>
-
-    <div class="rules">
-      <div>
-        <h3>Bazı şeyler zamanı gelince açılır.</h3>
-        <p>Günün sorusunda partnerinizin cevabı, siz kendi cevabınızı yazınca açılır. Mühürlü bir mektubun ise başlığı bile açılış anına kadar görünmez.</p>
-        <p>Bu kurallar ekranda saklanarak işlemiyor, sunucuda uygulanıyor: zamanı gelmeden o yazı telefonunuza hiç inmiyor.</p>
-        <p class="fine">Günün sorusu gün bitince de açılır; o güne artık yazılamadığı için kimse önceden görmüş olmaz.</p>
-      </div>
-      <div class="scene" aria-hidden="true">
-        <div class="note q">
-          <p class="kicker">Günün sorusu</p>
-          <p class="qtext">Çocukken en sevdiğin hafta sonu nasıl geçerdi?</p>
-          <div class="row"><span class="av">A</span><span class="who">Sen cevapladın</span></div>
-          <div class="row"><span class="av">C</span><span class="blur"></span></div>
-        </div>
-        <p class="hand h1"><svg viewBox="0 0 46 34"><path d="M42 31 C 30 31, 16 26, 9 15 C 7 11, 6 8, 5.5 4"/><path d="M1.6 10.2 L 5.4 3.4 L 10.6 8.6"/></svg><span>sen yazınca açılır</span></p>
-        <div class="note l">
-          <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-          <p class="kicker">Mühürlü mektup</p>
-          <p class="ltitle">Başlık açılışta görünür</p>
-          <p class="lmeta">Can → Sen · Açılış: 14 Eki · 09:00</p>
-          <div class="lines"><i></i><i></i><i></i></div>
-        </div>
-        <p class="hand h2"><svg viewBox="0 0 46 34"><path d="M42 31 C 30 31, 16 26, 9 15 C 7 11, 6 8, 5.5 4"/><path d="M1.6 10.2 L 5.4 3.4 L 10.6 8.6"/></svg><span>açılana kadar kapalı</span></p>
-      </div>
-    </div>
-
-    <aside class="store" aria-labelledby="store-title">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.8" width="12" height="18.4" rx="2.6"/><path d="M10.4 18h3.2"/></svg></span>
-      <div>
-        <h3 id="store-title">CoupleCup iPhone’da ve Android’de</h3>
-        <p>App Store’dan ya da Google Play’den indirip sevgilinizle eşleşebilirsiniz.</p>
-      </div>
-      <div class="btns">
-        <a class="btn" href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan indir <span aria-hidden="true">→</span></a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup">Google Play’den indir <span aria-hidden="true">→</span></a>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<section class="section" id="sss">
-  <div class="wrap faq-grid">
-    <div class="faq-side">
-      <p class="label"><span class="n">02</span> Sık sorulanlar</p>
-      <h2>Aklınıza takılanlar</h2>
-      <p>Cevabını burada bulamadığınız bir şey varsa <a href="#iletisim">bize yazın</a>. Ayrıntıların hepsi <a href="gizlilik.html">gizlilik politikasında</a>.</p>
-    </div>
-    <div>
-      <details>
-        <summary>iPhone’da ve Android’de var mı?</summary>
-        <p>İkisinde de var: iPhone için <a href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan</a>, Android için <a href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup">Google Play’den</a> indirebilirsiniz. Şimdilik yalnızca Türkiye’de yayındayız.</p>
-      </details>
-      <details>
-        <summary>Fotoğraf gönderebiliyor muyuz?</summary>
-        <p>Evet, Widget'lar bölümünden. O an çektiğiniz ya da galeriden seçtiğiniz bir fotoğrafı, ya da parmağınızla veya kalemle çizdiğiniz bir şeyi partnerinize yolluyorsunuz; widget’ı eklediyse telefonunu açar açmaz ana ekranında görüyor. Fotoğraflar yalnızca ikinizin alanında duruyor, seçmediğiniz fotoğraflara uygulama hiç bakmıyor. Gönderdikleriniz günlerine göre Anılar’da da görünüyor. Anıları ise yine yazıyorsunuz, çünkü yıllar sonra okuyunca fotoğrafın anlatmadığı küçük şeyler aklınıza geliyor.</p>
-      </details>
-      <details>
-        <summary>Partnerim mühürlü mektubumu önceden okuyabilir mi?</summary>
-        <p>Okuyamaz, çünkü mühürlü bir mektubun başlığı da metni de açılış saatine kadar partnerinizin telefonuna hiç gönderilmiyor. Yani ekranda gizlenmiş bir şey yok, o yazı onun telefonunda hiç bulunmuyor. Günün sorusu da böyle çalışıyor: siz kendi cevabınızı yazana kadar (ya da o gün bitene kadar) partnerinizin cevabı size gelmez.</p>
-      </details>
-      <details>
-        <summary>Yazdıklarımızı kim görebilir?</summary>
-        <p>Uygulamada yalnızca siz ikiniz görürsünüz. Yazdıklarınız telefonla sunucu arasında şifreli gidip gelir, Almanya’daki sunucularda da şifreli diskte saklanır. Şunu açıkça söyleyelim: uçtan uca şifreleme kullanmıyoruz. Bu yüzden bir arıza ya da bakım gerektiğinde sistemi yöneten kişi verilere teknik olarak erişebilir. Bu erişimi günlük işlerde kullanmıyoruz.</p>
-      </details>
-      <details>
-        <summary>Nasıl eşleşiyoruz?</summary>
-        <p>Biriniz uygulamada bir davet kodu oluşturup diğerine gönderir, WhatsApp’tan ya da mesajla, nasıl isterseniz. Öbürünüz bu kodu kendi telefonuna girer, o kadar. Kod 24 saat geçerli ve yalnızca bir kez kullanılabiliyor. Süresi dolarsa tek dokunuşla yenisini alırsınız.</p>
-      </details>
-      <details>
-        <summary>Partnerim olmadan deneyebilir miyim?</summary>
-        <p>Evet, eşleşme ekranındaki “Eşleşmeden dene” düğmesine dokunmanız yeterli. İçinde örnek anılar, mektuplar ve planlar olan bir deneme alanı açılır, partnerinizin yerinde de “Demo Kullanıcı” durur. Demodan çıktığınızda orada yazdığınız her şey silinir.</p>
-      </details>
-      <details>
-        <summary>Ayrılırsak ne olur?</summary>
-        <p>Biriniz eşleşmeyi sonlandırırsa ortak alanınız kapanır ama hemen silinmez, 6 ay kilitli bekler. Bu sürede ikiniz tekrar eşleşirseniz her şey kaldığı yerden devam eder. 6 ay dolunca hepsi kalıcı olarak silinir. Beklerken ikiniz de yazdıklarınızın bir kopyasını indirebilirsiniz.</p>
-      </details>
-      <details>
-        <summary>Hesabımı nasıl silerim?</summary>
-        <p>Uygulamada Ayarlar’dan “Hesabı sil” düğmesine dokunmanız yeterli. Uygulamaya giremiyorsanız, hesabınızın kayıtlı olduğu e-postadan bize yazın (<a href="mailto:twofoxlabs@gmail.com">twofoxlabs@gmail.com</a>), hesabınızı biz sileriz. Neyin hemen silindiğini, neyin ne kadar tutulduğunu gizlilik politikasının <a href="gizlilik.html#hesap-silme">Hesap silme</a> bölümünde anlattık.</p>
-      </details>
+    <div class="harita">
+      <div class="alt" id="igneler"><i style="left:20%;top:17%">Beyoğlu</i><i style="left:52%;top:33%">Üsküdar</i><i style="left:63%;top:62%">Kadıköy</i><i style="left:37%;top:7%">Beşiktaş</i><span class="atif">© OpenMapTiles © OpenStreetMap</span></div>
+      <div class="ani" id="ani" aria-live="polite"><p class="yer">Kadıköy İskelesi · 21 Eylül 2024</p><h3>Vapurda ilk öpücük</h3><p>Çaylar soğudu, kimse fark etmedi.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="ilkeler">
-  <div class="wrap">
-    <p class="label"><span class="n">03</span> Nasıl çalışıyoruz</p>
-    <ul class="principles">
-      <li>
-        <h4><small>i.</small>Reklam yok.</h4>
-        <p>Uygulamalarımızda reklam göstermiyoruz, reklam ağı kullanmıyoruz, kimsenin verisini satmıyoruz.</p>
-      </li>
-      <li>
-        <h4><small>ii.</small>Veri sizin.</h4>
-        <p>Yazdıklarınızın kopyasını istediğiniz an alabilir, hesabınızı uygulamanın içinden silebilirsiniz.</p>
-      </li>
-      <li>
-        <h4><small>iii.</small>Türkçe, baştan.</h4>
-        <p>Uygulamalarımızı sonradan çevirmiyoruz; Türkçe düşünüp Türkçe yazıyoruz.</p>
-      </li>
-    </ul>
+<section class="bolum b-ciz" id="ciz">
+  <div class="yildiz" aria-hidden="true"></div>
+  <div class="ic iki-yan">
+    <div class="yazi">
+      <h2>Bir şey çiz, Can’ın ekranına düşsün</h2>
+      <p>Uygulamada da böyle. Parmağınla çiziyorsun ya da bir fotoğraf çekiyorsun, sevgilinin ana ekranındaki widget’ta beliriyor. O da üstüne çizip geri yollayabiliyor.</p>
+    </div>
+    <div class="oyun" id="oyun">
+      <div class="kagit">
+        <div class="tuval"><canvas id="tuval" width="720" height="720" role="img" aria-label="Çizim kâğıdı"></canvas><div class="ipucu">Buraya çiz.<br>Can’ı çizebilirsin mesela.</div></div>
+        <div class="kalemler"><div id="renkler" role="group" aria-label="Kalem rengi"></div><button class="duz" id="benim">Benim yerime çiz</button><button class="duz" id="sil" hidden>Sil</button></div>
+        <button class="gonder" id="gonder">Can’a gönder</button>
+      </div>
+      <div class="can-ekran">
+        <div class="telefon"><div class="ekran"><div class="saat"><span id="saat">21:04</span><span>CoupleCup</span></div><div class="wid"><img id="widget" alt="Çizdiğin resim Can’ın ana ekranında"><span>Sen · <b id="saat2">21:04</b></span></div></div></div>
+        <svg class="can" id="can2" viewBox="0 0 96 82" aria-hidden="true"></svg>
+        <span class="balon" id="b-can2" role="status"></span>
+        <div class="sonra"><a class="gonder" id="gercek" href="indir/">İndir, ona da yolla</a><button class="gonder" id="tekrar">Bir daha</button></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="contact" id="iletisim">
-  <div class="wrap">
-    <p>Bir sorunuz, öneriniz ya da sadece bir merhabanız varsa:</p>
-    <a class="mail" href="mailto:twofoxlabs@gmail.com">twofoxlabs@gmail.com</a>
+<section class="bolum b-soru">
+  <div class="yildiz" aria-hidden="true"></div>
+  <div class="ic iki-yan">
+    <div class="yazi">
+      <h2>Önce sen cevapla, sonra onunkini gör</h2>
+      <p>Her gün ikinize aynı soru geliyor. Sevgilinin ne yazdığını sen de yazınca görüyorsun, kopya çekemiyorsun.</p>
+    </div>
+    <div class="soru" id="soru">
+      <div class="kart ana"><p>Günün Sorusu</p><h3>Bizim filmimiz çekilse hangi türde olurdu?</h3>
+        <div class="secenek" role="group" aria-label="Cevabın"><button>Romantik komedi. Sonunda hep gülüyoruz.</button><button>Belgesel. Yarısı ne yesek diye geçiyor.</button><button>Aksiyon. Hiçbir yere vaktinde varamadık.</button></div></div>
+      <div class="kart cevap" aria-live="polite"><svg class="yuz" viewBox="18 14 60 60" id="can3" aria-hidden="true"></svg><div id="cevap"><b>Can cevapladı</b>Sen de seçince açılacak.</div></div>
+    </div>
   </div>
 </section>
 
+<section class="safak">
+  <div class="ic">
+    <h2 id="mektup">Mektubunu yaz, 14 Şubat sabahı açılsın</h2>
+    <p class="alt-yazi">Açılacağı günü ve saati sen seçiyorsun. O zamana kadar sevgilin başlığını bile göremiyor.<span id="kala"> 14 Şubat’a bu kadar var:</span></p>
+    <div class="sayim" id="sayim" role="timer" aria-live="off"><div><b>·</b><span>gün</span></div><div><b>·</b><span>saat</span></div><div><b>·</b><span>dakika</span></div></div>
+  </div>
+  <div class="su" aria-hidden="true"><img class="kl" src="img/s/kule.webp" alt="" width="204" height="420" loading="lazy"><img class="d" src="img/s/deniz-safak.webp" alt="" width="1600" height="520" loading="lazy"><img class="ky" src="img/s/kayik.webp" alt="" width="664" height="432" loading="lazy"></div>
+</section>
+
+<div class="gunduz">
+<section class="bolum" id="ozellikler">
+  <div class="ic">
+    <h2>Uygulamanın içi böyle</h2>
+    <div class="ekranlar" tabindex="0" role="group" aria-label="Uygulama ekranları"><figure><img src="img/s/e-ana.webp" width="600" height="830" loading="lazy" alt="CoupleCup ana sayfası: 620 gündür birlikte, Günün Sorusu, Mektuplar, Özel Günler, Anılar, Planlar"><figcaption>Ana sayfa</figcaption></figure><figure><img src="img/s/e-anilar.webp" width="600" height="830" loading="lazy" alt="Anılar ekranı: tarihlerine göre dizilmiş yazılı anılar"><figcaption>Anılar</figcaption></figure><figure><img src="img/s/e-soru.webp" width="600" height="830" loading="lazy" alt="Günün Sorusu ekranı: Ada’nın ve Can’ın cevapları alt alta"><figcaption>Günün Sorusu</figcaption></figure><figure><img src="img/s/e-mektup.webp" width="600" height="830" loading="lazy" alt="Mühürlü mektup ekranı: açılmasına kalan gün, saat ve dakika"><figcaption>Mühürlü mektup</figcaption></figure></div>
+    <h2 class="ikinci">Ne yesek, ne zaman boşuz, kaç gün oldu</h2>
+    <div class="karolar">
+      <div class="karo k-sari genis"><div class="carkS"><button class="cark" id="cark" aria-label="Çarkı çevir"></button><output id="carkSonuc">Çevirmek için dokun</output></div><h3>Bu akşam ne yesek?</h3><p>“Fark etmez” cevabı üçüncü kez gelince çarkı çevirin.</p></div>
+      <div class="karo k-yesil"><div class="buyuk">3 gün</div><h3>Buluşmaya kaldı</h3><p>Tarihi ikiniz de onaylayın, yerini haritada seçin.</p></div>
+      <div class="karo k-pembe"><div class="buyuk">660</div><h3>gündür birliktesiniz</h3><p>Sayaç ana ekranda durur. Yıldönümünü ekle, bir hafta önceden hatırlatsın.</p></div>
+      <div class="karo k-mavi"><div class="buyuk" id="krono">1:48:12</div><h3>Beraber ders çalışın</h3><p>Ayrı evlerde olsanız da süreleriniz yan yana.</p></div>
+      <div class="karo"><div class="hafta" aria-hidden="true"><i>Cum</i><i class="bos">Cmt</i><i class="bos">Paz</i></div><h3>Hafta sonu ikiniz de boşsunuz</h3><p>Nöbetini, sınavını işaretle, ortak boş gününüz görünsün.</p></div>
+      <div class="karo genis"><div class="kartlar" aria-hidden="true"><span style="--r:#E9E6F7">Seramik kursu</span><span class="es">Adada piknik<b><svg viewBox="-1.1 -1.1 2.2 2.2" width="17" height="17"><path fill="#fff" d="M0 .95C-.35 .7-1 .25-1-.3-1-.65-.75-.9-.45-.9-.25-.9-.08-.8 0-.62.08-.8.25-.9.45-.9.75-.9 1-.65 1-.3 1 .25.35.7 0 .95Z"/></svg> Eşleşti</b></span><span style="--r:#E9E6F7">Korku filmi</span></div><h3>Film, yemek, gidilecek yer</h3><p>Aklınıza geleni ekleyin, kartları kaydırın. İkiniz de beğenince eşleşir, isterseniz planlarınıza geçer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum"><div class="ic"><div class="dene">
+  <div><h2>Sevgilin daha indirmedi mi?</h2><p>“Eşleşmeden dene”ye bas, örnek anıları ve mektupları tek başına gez. Beğenirsen ona davet kodunu yolla, o da girince eşleşirsiniz. Kodu açınca denemede yazdıkların silinir.</p><a class="tek" id="deneIndir" href="indir/">İndir, tek başına dene</a></div>
+  <svg id="ada2" viewBox="0 0 96 88" aria-hidden="true"></svg>
+</div></div></section>
+
+<section class="bolum" id="sss"><div class="ic sss">
+  <div><h2>Merak edilenler</h2><p>Burada yoksa <a href="mailto:twofoxlabs@gmail.com">twofoxlabs@gmail.com</a> adresine yaz, cevaplıyoruz.</p></div>
+  <div>
+    <details><summary>Yazdıklarımızı kim görüyor?</summary><p>Uygulamada yalnız sen ve sevgilin görürsünüz. Yazdıklarınız telefonla sunucu arasında şifreli gider, Almanya’daki sunucularda şifreli diskte saklanır. Uçtan uca şifreleme kullanmıyoruz, yani bir arıza ya da bakım gerektiğinde sistemi yöneten kişi verilere teknik olarak erişebilir. Bu erişimi günlük işlerde kullanmıyoruz. Reklam göstermiyoruz, verinizi satmıyoruz.</p></details>
+    <details><summary>Nasıl eşleşiyoruz?</summary><p>Biriniz uygulamada davet kodu oluşturup öbürüne yollar. O da kodu kendi telefonuna girer. Kod 24 saat geçerlidir ve bir kez kullanılır, süresi dolarsa yenisini alırsın.</p></details>
+    <details><summary>Sevgilim mühürlü mektubu önceden okuyabilir mi?</summary><p>Okuyamaz. Açılış saatine kadar mektubun ne başlığı ne metni onun telefonuna iner.</p></details>
+    <details><summary>Ayrılırsak ne olur?</summary><p>Biriniz eşleşmeyi bitirirse ortak alanınız 6 ay kilitli bekler. Bu sürede yeniden eşleşirseniz kaldığınız yerden devam edersiniz. 6 ay dolunca her şey kalıcı olarak silinir. Beklerken ikiniz de yazdıklarınızın kopyasını indirebilirsiniz.</p></details>
+    <details><summary>Birimiz iPhone, öbürümüz Android kullanıyor, olur mu?</summary><p>Olur, eşleşirsiniz ve çizimleriniz birbirinizin ana ekranına düşer. Android sürümü şimdilik yalnız Türkiye’de.</p></details>
+    <details><summary>Fotoğraf yollayabiliyor muyuz?</summary><p>Evet, çektiğin ya da galeriden seçtiğin fotoğraf sevgilinin widget’ına düşer. Uygulama seçmediğin fotoğraflara bakmaz. Fotoğraf albümü yok, anılarınızı yazıyla tutuyorsunuz.</p></details>
+    <details><summary>Hesabımı nasıl silerim?</summary><p>Uygulamada Ayarlar’daki “Hesabı sil” düğmesiyle. Uygulamaya giremiyorsan hesabının kayıtlı olduğu e-postadan bize yaz, biz sileriz. Neyin ne kadar tutulduğu <a href="gizlilik.html#hesap-silme">gizlilik politikasında</a> yazıyor.</p></details>
+  </div>
+</div></section>
+
+<section class="son">
+  <div class="ic"><h2>İlk anınızı bu akşam yazın</h2><div class="magaza ">
+        <a data-m="ios" href="https://apps.apple.com/tr/app/couplecup/id6824533106"><small>iPhone için</small>App Store’dan indir</a>
+        <a data-m="android" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup"><small>Android için</small>Google Play’den indir</a>
+      </div>
+    <div class="qr"><img src="img/qr.svg" alt="CoupleCup indirme bağlantısının karekodu" width="104" height="104" loading="lazy"><span>Telefonunun kamerasını tut,<br>kendi mağazan açılsın.</span></div></div>
+  <div class="manzara" aria-hidden="true"><img class="u" src="img/s/ufuk-gunduz.webp" alt="" loading="lazy"><img class="d" src="img/s/deniz-gunduz.webp" alt="" loading="lazy"><img class="p" src="img/s/piknik.webp" alt="" loading="lazy"></div>
+</section>
+</div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="who"><svg viewBox="-2 -4 192 104" aria-hidden="true"><use href="#foxes"/></svg>© 2026 Two Fox Labs · Yunus Emre Suna, Gaziantep</span>
-    <nav aria-label="Yasal">
-      <a href="gizlilik.html">Gizlilik Politikası</a>
-      <a href="kosullar.html">Kullanım Koşulları</a>
-      <a href="gizlilik.html#hesap-silme">Hesap silme</a>
-    </nav>
-  </div>
-</footer>
+<footer><div class="ic">
+  <div class="kim"><svg viewBox="-2 -4 192 104" aria-hidden="true"><use href="#foxes"/></svg><span><b>Two Fox Labs</b>Yunus Emre Suna, Gaziantep · © 2026</span></div>
+  <nav aria-label="Yasal"><a href="mailto:twofoxlabs@gmail.com">İletişim</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kosullar.html">Kullanım Koşulları</a><a href="gizlilik.html#hesap-silme">Hesap silme</a></nav>
+</div></footer>
 
+<div class="yapis" id="yapis"><a href="indir/"><span><img src="img/s/simge.webp" alt="" width="40" height="40">CoupleCup’ı indir</span><small></small></a></div>
+
+<script src="js/kukla.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>

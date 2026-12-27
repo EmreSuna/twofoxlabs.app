@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoupleCup’ı indir</title>
+<meta name="description" content="CoupleCup’ı App Store ya da Google Play’den indir.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://twofoxlabs.app/">
+<link rel="icon" href="../img/s/simge.png" type="image/png">
+<script>
+/* Telefona göre doğru mağaza. utm_* etiketleri Play'e taşınır. */
+(function () {
+  var u = navigator.userAgent, g = new URLSearchParams(location.search), e = new URLSearchParams();
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (a) { if (g.get(a)) e.set(a, g.get(a)); });
+  if (!e.has('utm_source')) { e.set('utm_source', 'site'); e.set('utm_campaign', 'indir'); }
+  window.PLAY = 'https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup&referrer=' + encodeURIComponent(e.toString());
+  window.APPLE = 'https://apps.apple.com/tr/app/couplecup/id6824533106';
+  if (g.has('kal')) return;
+  if (/android/i.test(u)) location.replace(PLAY);
+  else if (/iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1)) location.replace(APPLE);
+})();
+</script>
+<style>
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url(../fonts/instrument-sans-latin-ext.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url(../fonts/instrument-sans-latin.woff2) format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-content: center; justify-items: center; padding: 24px; text-align: center; color: #fff; background: linear-gradient(#3F2470, #6E2C7C 60%, #B8437E); font: 500 18px/1.45 "Instrument Sans", system-ui, sans-serif; }
+img { width: 96px; height: 96px; border-radius: 24px; }
+h1 { margin: 20px 0 6px; font-size: 38px; line-height: 1.05; letter-spacing: -.04em; }
+p { margin: 0 0 24px; }
+a { display: block; width: min(300px, 82vw); margin-top: 10px; padding: 16px; border-radius: 18px; background: #fff; color: #1B1440; font-size: 19px; font-weight: 700; text-decoration: none; }
+a:focus-visible { outline: 3px solid #FFD98A; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<img src="../img/s/simge.webp" alt="" width="96" height="96">
+<h1>CoupleCup’ı indir</h1>
+<p>Mağazan açılmadıysa buradan seç.</p>
+<a href="https://apps.apple.com/tr/app/couplecup/id6824533106">App Store’dan indir</a>
+<a id="p" href="https://play.google.com/store/apps/details?id=app.twofoxlabs.couplecup">Google Play’den indir</a>
+<script>document.getElementById('p').href = PLAY;</script>
+</body>
+</html>
